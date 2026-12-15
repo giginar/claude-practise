@@ -160,7 +160,6 @@ details[open] > summary::after { content:"−"; }
   font-size:1.08rem;
   font-weight:800;
 }
-.quiz-topic > summary { color:var(--quiz); }
 .topic-body { padding:8px 14px 16px; }
 
 /* ALL QUESTIONS: screenshot-style Q/A card */
@@ -278,32 +277,48 @@ code {
   color:#ffb86b;
   background:rgba(255,184,107,.08);
 }
+.exam1-section > summary.exam-passed {
+  color:#49e0bd;
+  background:rgba(73,224,189,.08);
+}
 .exam1-intro{
   margin:0 0 18px;
   color:#cbd2df;
   font-size:1rem;
 }
-.exam1-grid{
+.exam1-grid, .quiz-grid {
   display:grid;
   gap:12px;
 }
-.exam1-card{
-  background:#1d2230;
+.quiz-grid {
+  padding-top:15px;
+}
+.exam1-card, .quiz-card {
+  background:var(--panel2);
   border:1px solid #3a455e;
   border-left:4px solid #ffb86b;
   border-radius:10px;
   padding:13px 15px 14px;
   transition:transform .15s ease, border-color .15s ease;
 }
-.exam1-card-title{
+.quiz-card {
+  border-color:#4a5876;
+}
+.exam1-card-title, .quiz-card-title {
   color:#fff;
   font-weight:850;
-  margin-bottom:6px;
+  margin:0 0 6px;
   font-size:1.04rem;
 }
-.exam1-card-text{
+.quiz-card-title {
+  color:var(--quiz);
+}
+.exam1-card-text, .quiz-card-text {
   color:#eef1f6;
   line-height:1.58;
+}
+.quiz-card-text {
+  color:#f1f3f7;
 }
 
 </style>
@@ -317,42 +332,42 @@ code {
   <div class="eyebrow">Study Guide · CCAR-F</div>
   <h1>Claude Certified Architect – Foundations Exam Notes</h1>
   <p class="lead">Concise review notes, exam tips, anti-patterns, cheat sheets, and practice-exam lessons for the CCAR-F exam.</p>
-<details class="major domain-main" open><summary>Domain 1: Agentic Architecture &amp; Orchestration</summary><div class="major-body">
-<details class="topic" open><summary>Agentic Loop and Core API</summary><div class="topic-body">
+<details class="major domain-main"><summary>Domain 1: Agentic Architecture &amp; Orchestration</summary><div class="major-body">
+<details class="topic"><summary>Agentic Loop and Core API</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">What is the only reliable signal for terminating an agentic loop?</div><div class="answer-text"><div class="answer-line">Check whether the API’s <code>stop_reason</code> is exactly <code>end_turn</code>.</div></div></div>
 <div class="qa-card"><div class="question-text">What two things must be appended after each tool call?</div><div class="answer-text"><div class="answer-line">Append both the original assistant message and a new user message containing the tool result.</div></div></div>
 <div class="regular-line"><strong>Common exam trap:</strong> parsing text. Always check <code>stop_reason</code>.</div>
 </div></details>
-<details class="topic" open><summary>Multi-Agent Orchestration</summary><div class="topic-body">
+<details class="topic"><summary>Multi-Agent Orchestration</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">If you want a coordinator to spawn subagents, which tool must be included in <code>allowedTools</code>?</div><div class="answer-text"><div class="answer-line">The <code>task</code> tool.</div></div></div>
 <div class="qa-card"><div class="question-text">How do you run two agents at the same time?</div><div class="answer-text"><div class="answer-line">Include both <code>task</code> tool calls in a single response from the coordinator.</div></div></div>
 <div class="qa-card"><div class="question-text">What is the only context that a subagent should receive?</div><div class="answer-text"><div class="answer-line">Only the context specific to its assigned subtask.</div></div></div>
 <div class="qa-card"><div class="question-text">You have a new subagent to test, but you do not want to disrupt your main conversation. What should you use?</div><div class="answer-text"><div class="answer-line"><code>fork_session</code></div></div></div>
 </div></details>
-<details class="topic" open><summary>Hooks and Programmatic Enforcement</summary><div class="topic-body">
+<details class="topic"><summary>Hooks and Programmatic Enforcement</summary><div class="topic-body">
 <div class="regular-line">If a rule must be enforced 100%, use a hook. Prompt enforcement is always wrong.</div>
 <div class="qa-card"><div class="question-text">Which rules are too critical to be left to a prompt?</div><div class="answer-text"><div class="answer-line">Any must-enforce rule needs a deterministic hook.</div></div></div>
 </div></details>
-<details class="topic" open><summary>Session Management Workflows</summary><div class="topic-body">
+<details class="topic"><summary>Session Management Workflows</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">Is the next step determined by the plan or the result?</div><div class="answer-text"><div class="answer-line"><strong>Plan → prompt chaining.</strong> <strong>Result → dynamic adaptation.</strong></div></div></div>
 <div class="qa-card"><div class="question-text">When should you use <code>fork_session</code> versus <code>--resume</code>?</div><div class="answer-text"><div class="answer-line"><code>fork_session</code>: an experimental sandbox that does not affect the main chat but inherits its full history.</div><div class="answer-line"><code>--resume</code>: continues the main chat and inherits its full history.</div></div></div>
 <div class="qa-card"><div class="question-text">What is stale context, and how do you mitigate it?</div><div class="answer-text"><div class="answer-line"><strong>Stale context:</strong> data retrieved early in a session that may be outdated by the time it is used. Re-fetch critical data immediately before the action that uses it.</div></div></div>
 </div></details>
 </div></details>
-<details class="major domain-main" open><summary>Domain 2: Tool Design &amp; MCP Integration</summary><div class="major-body">
-<details class="topic" open><summary>Tool Description Best Practices</summary><div class="topic-body">
+<details class="major domain-main"><summary>Domain 2: Tool Design &amp; MCP Integration</summary><div class="major-body">
+<details class="topic"><summary>Tool Description Best Practices</summary><div class="topic-body">
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> The most detailed answer is always the right answer.</div>
 <div class="qa-card"><div class="question-text">What six elements make a strong tool description?</div><div class="answer-text"><div class="answer-line"><strong>Clear purpose:</strong> one simple sentence explaining what the tool does.</div><div class="answer-line"><strong>Input specifications:</strong> the exact types, rules, and data formats.</div><div class="answer-line"><strong>Examples:</strong> show how the tool is used.</div><div class="answer-line"><strong>Edge cases:</strong> explain what happens with empty or unusual data.</div><div class="answer-line"><strong>Usage boundaries:</strong> state when the tool should not be used.</div><div class="answer-line"><strong>Return values:</strong> clearly describe successful and no-result responses.</div></div></div>
 <div class="qa-card"><div class="question-text">Why does the detail matter in a tool description?</div><div class="answer-text"><div class="answer-line">Because Claude literally uses these descriptions to figure out what to do. Vague descriptions cause wrong selection, missed edge cases and unexpected behavior.</div></div></div>
 <div class="qa-card"><div class="question-text">What should you document about return values?</div><div class="answer-text"><div class="answer-line">Document successful and empty results, and clearly state that an empty result means “not found,” rather than an error.</div></div></div>
 </div></details>
-<details class="topic" open><summary>Structured Error Responses</summary><div class="topic-body">
+<details class="topic"><summary>Structured Error Responses</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">Which four fields must a structured error response have?</div><div class="answer-text"><div class="answer-line"><code>isError: boolean</code></div><div class="answer-line"><code>errorCategory: string</code></div><div class="answer-line"><code>isRetryable: boolean</code></div><div class="answer-line"><code>context: string</code></div></div></div>
 <div class="qa-card"><div class="question-text">What is the single most important difference in the response for ‘access failure’ and ‘empty result’?</div><div class="answer-text"><div class="answer-line">isError flag, access failure is true.</div></div></div>
 <div class="qa-card"><div class="question-text">When is isRetryable true and false?</div><div class="answer-text"><div class="answer-line">True for temporary transient errors that can just fix themselves. Set it to false for permanent errors like a bad password.</div></div></div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> If the question says “database is unavailable” or “connection failed,” returning <code>[]</code> is always wrong. Return <code>isError: true</code>.</div>
 </div></details>
-<details class="topic" open><summary>Tool Distribution Selection</summary><div class="topic-body">
+<details class="topic"><summary>Tool Distribution Selection</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">What is the magic number of tools for an agent?</div><div class="answer-text"><div class="answer-line">4-5. 6-10 is acceptable. More is confusing.</div></div></div>
 <div class="qa-card"><div class="question-text">How do you force a specific tool to be used?</div><div class="answer-text"><div class="answer-line">tool_choice option.</div></div></div>
 <div class="regular-line"><strong><code>auto</code>:</strong> the model decides whether and which tool to use; this is the general-purpose default.</div>
@@ -360,13 +375,13 @@ code {
 <div class="regular-line"><strong><code>{"type":"tool","name":"X"}</code>:</strong> forces the model to use the specified tool.</div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> When the exam shows 18 tools on one agent, the right answer is always “distribute them across subagents.”</div>
 </div></details>
-<details class="topic" open><summary>MCP Server Configuration</summary><div class="topic-body">
+<details class="topic"><summary>MCP Server Configuration</summary><div class="topic-body">
 <div class="regular-line"><strong><code>.mcp.json</code>:</strong> project-level scope; shared through Git; used for team and project tool integrations.</div>
 <div class="regular-line"><strong><code>~/.claude.json</code>:</strong> user-level scope; personal and not shared; used for individual credentials and personal tools.</div>
 <div class="qa-card"><div class="question-text">What’s the biggest mistake you can make in .mcp.json?</div><div class="answer-text"><div class="answer-line">Hardcoded secrets are a major security risk. Use environment variables ( ${ENV_VAR} ) to securely load secrets at runtime.</div></div></div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Any answer that hardcodes API keys in <code>.mcp.json</code> is always wrong. Use <code>${ENV_VAR}</code> syntax.</div>
 </div></details>
-<details class="topic" open><summary>Built-in Tools</summary><div class="topic-body">
+<details class="topic"><summary>Built-in Tools</summary><div class="topic-body">
 <div class="regular-line"><strong>Six built-in tools:</strong></div>
 <div class="regular-line"><strong>Read:</strong> read file contents; use for configuration files and code review.</div>
 <div class="regular-line"><strong>Write:</strong> create new files from scratch or replace existing files.</div>
@@ -379,8 +394,8 @@ code {
 <div class="qa-card"><div class="question-text">Is there a specific built-in tool design for the exact operation?</div><div class="answer-text"><div class="answer-line">If yes, use it. If not, then maybe it’s Bash.</div></div></div>
 </div></details>
 </div></details>
-<details class="major domain-main" open><summary>Domain 3: Claude Code Configuration &amp; Workflows</summary><div class="major-body">
-<details class="topic" open><summary>CLAUDE.md Hierarchy</summary><div class="topic-body">
+<details class="major domain-main"><summary>Domain 3: Claude Code Configuration &amp; Workflows</summary><div class="major-body">
+<details class="topic"><summary>CLAUDE.md Hierarchy</summary><div class="topic-body">
 <div class="regular-line"><strong>User level:</strong> <code>~/.claude/CLAUDE.md</code>; not stored in Git; used for personal preferences.</div>
 <div class="regular-line"><strong>Project level:</strong> <code>.claude/CLAUDE.md</code>; stored in Git; used for shared project rules.</div>
 <div class="regular-line"><strong>Directory level:</strong> <code>src/api/CLAUDE.md</code>; module-scoped; used for rules such as API authentication conventions.</div>
@@ -388,20 +403,20 @@ code {
 <div class="regular-line"><strong><code>@import</code> directive:</strong> includes external Markdown files for modular configuration, keeping files focused, logical, and maintainable.</div>
 <div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Using one massive Markdown file or mixing personal preferences into shared configuration.</div>
 </div></details>
-<details class="topic" open><summary>Custom Command Skills</summary><div class="topic-body">
+<details class="topic"><summary>Custom Command Skills</summary><div class="topic-body">
 <div class="regular-line"><strong>Commands:</strong> quick shortcuts that run in the current session. Tool access cannot be restricted. Location: <code>.claude/commands/*.md</code>.</div>
 <div class="regular-line"><strong>Skills:</strong> orchestration for complex, multi-step behaviors. With a forked context, tool access can be restricted. Location: <code>.claude/skills/name/SKILL.md</code>.</div>
 <div class="regular-line"><strong><code>SKILL.md</code>:</strong> <code>context: fork</code> creates an isolated execution environment and prevents pollution of the main session. <code>allowed-tools: […]</code> restricts the skill to a specific set of tools.</div>
 <div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Creating a powerful skill without <code>allowed-tools</code>, which gives the skill broad permissions.</div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> If a task needs isolation or tool restrictions, use a <strong>skill</strong>. For a simple shortcut, use a <strong>command</strong>.</div>
 </div></details>
-<details class="topic" open><summary>Plan Mode Iterative Refinement</summary><div class="topic-body">
+<details class="topic"><summary>Plan Mode Iterative Refinement</summary><div class="topic-body">
 <div class="regular-line"><strong>Plan Mode:</strong> use for multi-file architecture, unknown scope, or changes that are expensive to undo. It outlines the approach before execution.</div>
 <div class="regular-line"><strong>Direct Execution Mode:</strong> use for simple, well-defined, single-file tasks. It executes immediately without planning overhead.</div>
 <div class="regular-line"><strong>TDD, the preferred refinement pattern:</strong> 1. Write a test → 2. Run it and see it fail → 3. Implement → 4. Run it and see it pass → 5. Refine.</div>
 <div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Using Plan Mode for simple tasks, using direct execution for multi-file architectural changes, or giving vague feedback such as “make it better.”</div>
 </div></details>
-<details class="topic" open><summary>CI/CD Batch Processing</summary><div class="topic-body">
+<details class="topic"><summary>CI/CD Batch Processing</summary><div class="topic-body">
 <div class="regular-line"><strong><code>-p</code>:</strong> enables non-interactive mode; always required for CI/CD.</div>
 <div class="regular-line"><strong><code>--output-format json</code>:</strong> produces structured JSON output for automated downstream processing.</div>
 <div class="regular-line"><strong><code>--json-schema</code>:</strong> enforces a specific JSON output shape.</div>
@@ -410,41 +425,41 @@ code {
 <div class="regular-line"><strong>Message Batches API:</strong> results within 24 hours at 50% lower cost; use for nightly audits and weekly scans.</div>
 </div></details>
 </div></details>
-<details class="major domain-main" open><summary>Domain 4: Prompt Engineering &amp; Structured Output</summary><div class="major-body">
-<details class="topic" open><summary>Explicit Criteria Instruction Design</summary><div class="topic-body">
+<details class="major domain-main"><summary>Domain 4: Prompt Engineering &amp; Structured Output</summary><div class="major-body">
+<details class="topic"><summary>Explicit Criteria Instruction Design</summary><div class="topic-body">
 <div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> “Be thorough and find all issues” has no scope or boundary. “Improve the code” has no measurable success criteria.</div>
 <div class="regular-line">The difference between a vague prompt and an explicit one is clarity and control.</div>
 <div class="regular-line">The correct criteria prompt will always be scoped, specific, structured and measurable with something like a control checklist.</div>
 <div class="qa-card"><div class="question-text">What is “alert fatigue”?</div><div class="answer-text"><div class="answer-line">Too many false positives cause developers to ignore all flags, including the real ones.</div></div></div>
 <div class="qa-card"><div class="question-text">What is the benefit of explicit criteria?</div><div class="answer-text"><div class="answer-line">They produce consistent, automatable results with a low false-positive rate, which builds developers’ trust.</div></div></div>
 </div></details>
-<details class="topic" open><summary>Few-Shot Prompting</summary><div class="topic-body">
+<details class="topic"><summary>Few-Shot Prompting</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">Why is few-shot prompting important?</div><div class="answer-text"><div class="answer-line">Providing examples in the prompt to teach the model a specific task, format or style.</div></div></div>
 <div class="qa-card"><div class="question-text">How many examples should you use?</div><div class="answer-text"><div class="answer-line"><strong>0:</strong> zero-shot prompting for simple, objective tasks.</div><div class="answer-line"><strong>2–4:</strong> optimal for ambiguity and custom formats.</div><div class="answer-line"><strong>5–6:</strong> acceptable for complex edge cases.</div><div class="answer-line"><strong>7+:</strong> diminishing returns; bloats the prompt and increases cost.</div></div></div>
 <div class="regular-line">Examples should use the exact same format, cover diverse categories, and include at least one edge case.</div>
 <div class="qa-card"><div class="question-text">When is few-shot prompting most valuable?</div><div class="answer-text"><div class="answer-line">When a task is ambiguous, requires a specific output format, or has fuzzy boundaries between categories.</div></div></div>
 </div></details>
-<details class="topic" open><summary>Structured Output Tool Use</summary><div class="topic-body">
+<details class="topic"><summary>Structured Output Tool Use</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">What does <code>tool_use</code> actually guarantee?</div><div class="answer-text"><div class="answer-line">It guarantees that all required fields are present and that types and enums are valid. It does not guarantee that the values, dates, or totals are correct.</div></div></div>
 <div class="regular-line">The key is forcing the tool call, then immediately validating the output.</div>
 <div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Assuming <code>tool_use</code> does all the work, failing to validate values, and writing unchecked output to the database.</div>
 <div class="qa-card"><div class="question-text">Why is it useful to include an “other” category in a schema’s enums?</div><div class="answer-text"><div class="answer-line">It acts as a safety net: when a value does not fit the defined categories, the model can use “other” instead of inventing a category.</div></div></div>
 </div></details>
-<details class="topic" open><summary>Validation Retry Loops</summary><div class="topic-body">
+<details class="topic"><summary>Validation Retry Loops</summary><div class="topic-body">
 <div class="regular-line">An automated quality check process that validates output immediately and re-prompts the model with specific targeted feedback on errors.</div>
 <div class="callout antipattern-card"><strong class="callout-label">Anti-patterns:</strong> Generic retries such as “There is an error; try again,” reviewing work in the development session, and relying only on aggregate accuracy when one category may be failing.</div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Always retry with specific feedback, avoid same-session review, and use stratified metrics.</div>
 </div></details>
 </div></details>
-<details class="major domain-main" open><summary>Domain 5: Context Management &amp; Reliability</summary><div class="major-body">
-<details class="topic" open><summary>Context Optimization Positioning</summary><div class="topic-body">
+<details class="major domain-main"><summary>Domain 5: Context Management &amp; Reliability</summary><div class="major-body">
+<details class="topic"><summary>Context Optimization Positioning</summary><div class="topic-body">
 <div class="regular-line"><strong>Case Fact Patterns:</strong> immutable, structured reference blocks placed at the start of the context. Never summarize or compress these blocks; reference them directly in prompts.</div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Preserve critical details with case fact blocks. Progressive summarization always loses information. Case fact blocks are always the correct choice.</div>
 <div class="qa-card"><div class="question-text">What is the risk of progressive summarization?</div><div class="answer-text"><div class="answer-line">Repeated compression can lose critical details such as names, IDs, and amounts. Use immutable case fact blocks instead.</div></div></div>
 <div class="qa-card"><div class="question-text">What is the “lost in the middle” effect?</div><div class="answer-text"><div class="answer-line">Information in the middle of a long context is less likely to be recalled by the model. Place critical data at the beginning, as case facts, or at the end, as the current task.</div></div></div>
 <div class="regular-line">In system design, losing facts isn’t an error; it’s a failure. Architect for integrity.</div>
 </div></details>
-<details class="topic" open><summary>Escalation &amp; Error Propagation</summary><div class="topic-body">
+<details class="topic"><summary>Escalation &amp; Error Propagation</summary><div class="topic-body">
 <div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> The customer explicitly requests a human. This is deterministic and unambiguous.</div>
 <div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> A policy gap exists, and the agent cannot safely invent a new rule.</div>
 <div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> The request is outside the agent’s capabilities.</div>
@@ -455,7 +470,7 @@ code {
 <div class="qa-card"><div class="question-text">What are the three main anti-patterns?</div><div class="answer-text"><div class="answer-line">Negative customer sentiment, a model’s self-reported low confidence, and a long conversation duration.</div></div></div>
 <div class="qa-card"><div class="question-text">What is the number-one rule for error propagation?</div><div class="answer-text"><div class="answer-line">Never silently drop failures. Always report what happened with rich, structured context so the system can make an informed choice.</div></div></div>
 </div></details>
-<details class="topic" open><summary>Context Degradation in Extended Sessions</summary><div class="topic-body">
+<details class="topic"><summary>Context Degradation in Extended Sessions</summary><div class="topic-body">
 <div class="regular-line"><strong>Context degradation:</strong> performance diminishes as conversation history grows, potentially losing track of critical information.</div>
 <div class="regular-line"><strong>Four main solutions:</strong></div>
 <div class="regular-line"><strong><code>/compact</code>:</strong> compress conversation history to reclaim context space. Use it when the context is growing but the task is not finished.</div>
@@ -464,7 +479,7 @@ code {
 <div class="regular-line"><strong>Position-aware ordering:</strong> place critical data at the beginning or end and less important data in the middle when working with long contexts of mixed importance.</div>
 <div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Aggregate metrics mask failures. Always track results per category.</div>
 </div></details>
-<details class="topic" open><summary>Human Review Information Provenance</summary><div class="topic-body">
+<details class="topic"><summary>Human Review Information Provenance</summary><div class="topic-body">
 <div class="qa-card"><div class="question-text">Source: where did the data come from?</div><div class="answer-text"><div class="answer-line">For example, a database or invoice.</div></div></div>
 <div class="qa-card"><div class="question-text">Confidence: how reliable is this source?</div><div class="answer-text"><div class="answer-line">Verified data → extracted data → inferred data → estimated data.</div></div></div>
 <div class="qa-card"><div class="question-text"><code>retrieved_at</code>: when was it fetched?</div><div class="answer-text"><div class="answer-line">Enables staleness detection.</div></div></div>
@@ -475,7 +490,7 @@ code {
 </div></details>
 
 <h2 class="section-heading cheat-heading">Cheat Sheets</h2>
-<details class="major domain-cheat" open><summary>Domain 1: Agentic Architecture &amp; Orchestration</summary><div class="major-body">
+<details class="major domain-cheat"><summary>Domain 1: Agentic Architecture &amp; Orchestration</summary><div class="major-body">
 <div class="golden-label">The Golden Rules:</div>
 <div class="rule-card"><strong>R1:</strong> Check <code>stop_reason == "end_turn"</code>. Never parse text.</div>
 <div class="rule-card"><strong>R2:</strong> For every tool call, append both the assistant message and <code>tool_result</code> on every iteration.</div>
@@ -486,7 +501,7 @@ code {
 <div class="rule-card"><strong>R7:</strong> Use <code>--resume</code> to continue the main session and <code>fork_session</code> to branch.</div>
 <div class="rule-card"><strong>R8:</strong> Use prompt chaining for fixed tasks and dynamic agents for unknown complexity.</div>
 </div></details>
-<details class="major domain-cheat" open><summary>Domain 2: Tool Design &amp; MCP Integration</summary><div class="major-body">
+<details class="major domain-cheat"><summary>Domain 2: Tool Design &amp; MCP Integration</summary><div class="major-body">
 <div class="golden-label">The Golden Rules:</div>
 <div class="rule-card"><strong>R1:</strong> Tool descriptions need a purpose, input specifications, examples, and edge cases.</div>
 <div class="rule-card"><strong>R2:</strong> Use <code>isError: true</code> for a connectivity failure, such as a database outage. Never return an empty array, which signals success.</div>
@@ -495,7 +510,7 @@ code {
 <div class="rule-card"><strong>R5:</strong> Never hardcode secrets. Use <code>${ENV_VAR}</code> expansion in <code>.mcp.json</code>.</div>
 <div class="rule-card"><strong>R6:</strong> Write creates, Edit modifies, Grep searches file contents, and Glob searches file names.</div>
 </div></details>
-<details class="major domain-cheat" open><summary>Domain 3: Claude Code Configuration &amp; Workflows</summary><div class="major-body">
+<details class="major domain-cheat"><summary>Domain 3: Claude Code Configuration &amp; Workflows</summary><div class="major-body">
 <div class="golden-label">The Golden Rules:</div>
 <div class="rule-card"><strong>R1:</strong> Configuration layers: personal = user, team/Git = project, and module-specific = directory. The directory layer has higher precedence.</div>
 <div class="rule-card"><strong>R2:</strong> Modular configuration: use <code>@import</code> and the <code>.claude/rules/</code> directory to split large configuration files.</div>
@@ -506,7 +521,7 @@ code {
 <div class="rule-card"><strong>R7:</strong> Session isolation: generate in session A and review in session B. Never self-review when you need to avoid confirmation bias.</div>
 <div class="rule-card"><strong>R8:</strong> The Message Batches API offers 50% savings for non-urgent tasks when a 24-hour latency is acceptable.</div>
 </div></details>
-<details class="major domain-cheat" open><summary>Domain 4: Prompt Engineering &amp; Structured Output</summary><div class="major-body">
+<details class="major domain-cheat"><summary>Domain 4: Prompt Engineering &amp; Structured Output</summary><div class="major-body">
 <div class="golden-label">The Golden Rules:</div>
 <div class="rule-card"><strong>R1:</strong> Explicit criteria must be specific and measurable, rather than vague or subjective.</div>
 <div class="rule-card"><strong>R2:</strong> Few-shot examples: provide 2–4 high-quality examples, including at least one edge case. Seven or more can bloat the prompt.</div>
@@ -516,7 +531,7 @@ code {
 <div class="rule-card"><strong>R6:</strong> Multi-pass strategy: Pass 1 analyzes files individually; Pass 2 analyzes cross-file interactions.</div>
 <div class="rule-card"><strong>R7:</strong> Separate sessions: generate in session A and review in session B. Never self-review when you need to avoid confirmation bias.</div>
 </div></details>
-<details class="major domain-cheat" open><summary>Domain 5: Context Management &amp; Reliability</summary><div class="major-body">
+<details class="major domain-cheat"><summary>Domain 5: Context Management &amp; Reliability</summary><div class="major-body">
 <div class="golden-label">The Golden Rules:</div>
 <div class="rule-card"><strong>R1:</strong> Case facts are immutable blocks at the start of the context. Never summarize them; this preserves critical details.</div>
 <div class="rule-card"><strong>R2:</strong> LLMs often have a “lost in the middle” problem. Put critical information at the beginning or end. For very long contexts, use <code>/compact</code> or delegate focused tasks to subagents.</div>
@@ -525,75 +540,95 @@ code {
 <div class="rule-card"><strong>R5:</strong> When information conflicts, use this hierarchy: verified → extracted → inferred → estimated. Always log the conflict.</div>
 </div></details>
 <h2 class="section-heading quiz-heading">Quizzes</h2>
-<details class="major domain-quiz" open>
+<details class="major domain-quiz">
 <summary>Review Questions</summary>
-<div class="major-body">
-<details class="topic quiz-topic" open><summary>1. PreToolUse Hooks – Regex Matching</summary><div class="topic-body">
-<div class="regular-line">Regex matchers without anchors (e.g., /refund/) match any tool name containing the substring, including issue_refund_note. Use ^ and $ for exact matching (/^refund$/) or a literal matcher (refund) to target only the intended tool.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>2. Claude Code CLI – Non-Interactive Mode</summary><div class="topic-body">
-<div class="regular-line">When running Claude Code in CI/CD environments (e.g., GitHub Actions), always use -p (--print) to enable non-interactive execution. Without -p, Claude starts an interactive session and may hang waiting for terminal input until timeout.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>3. Skills – argument-hint</summary><div class="topic-body">
-<div class="regular-line">The argument-hint field in SKILL.md frontmatter displays expected arguments in the slash-command autocomplete menu (e.g., argument-hint: [issue-number]). It improves usability without changing skill execution or validating arguments.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>4. Agentic Loop – Model-Driven Decisions</summary><div class="topic-body">
-<div class="regular-line">After a tool executes, append its tool_result to the conversation and send it back to Claude. This allows Claude to independently decide whether to retry, call another tool, or finish, instead of relying on hardcoded application logic.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>5. MCP Servers – Reserved Names</summary><div class="topic-body">
-<div class="regular-line">Claude Code reserves certain MCP server names, including computer-use, workspace, and claude-in-chrome. Custom MCP servers using reserved names are rejected or skipped, so they must use unique names.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>6. PostToolUse Hooks – Output Replacement</summary><div class="topic-body">
-<div class="regular-line">Use updatedToolOutput in PostToolUse hooks to replace tool output for both built-in and MCP tools. The legacy updatedMCPToolOutput field only supports MCP tools, while additionalContext adds information rather than replacing output.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>7. CLAUDE.md – File Imports</summary><div class="topic-body">
-<div class="regular-line">Using @path/to/file in CLAUDE.md imports the referenced file's contents into context. Wrap the path in backticks (e.g., <code>@docs/legacy-notes.md</code>) to display it as literal text without triggering an import.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>8. Structured Outputs – False Positive Analysis</summary><div class="topic-body">
-<div class="regular-line">Add a detected_pattern field to structured findings to record the specific code construct or pattern that triggered each detection. This enables grouping dismissed findings by pattern, identifying false-positive trends, and improving detection accuracy.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>9. PreToolUse Hooks – permissionDecision</summary><div class="topic-body">
-<div class="regular-line">PreToolUse hooks support three permission decisions: allow (execute automatically), ask (request human approval), and deny (block execution). Use allow for low-risk read-only operations (e.g., masked order history) and ask for high-risk irreversible actions (e.g., refunds), with identity verification enforced separately when required.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>10. Research Pipeline – Parallel Subagent Execution</summary><div class="topic-body">
-<div class="regular-line">For independent tasks (e.g., analyzing multiple legal precedents), the coordinator should spawn parallel subagents and aggregate their results before synthesis. Keeping orchestration at the coordinator level improves latency, observability, debugging, and control compared to allowing subagents to spawn nested agents.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>11. Customer Support – Resolution Before Escalation</summary><div class="topic-body">
-<div class="regular-line">When a customer requests human support but the issue is already confirmed as immediately resolvable, acknowledge their frustration and offer to resolve it directly or escalate. Do not automatically escalate when a verified solution is available, but respect the customer's choice.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>12. Tool Choice – Enforcing Tool Execution Order</summary><div class="topic-body">
-<div class="regular-line">Use tool_choice: {"type": "tool", "name": "extract_metadata"} to force a specific tool call when prerequisite data must be extracted first. After receiving the result, allow subsequent turns to call dependent tools; forcing the same tool on every API request prevents the workflow from progressing.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>13. Code Exploration – Tracking Function Aliases</summary><div class="topic-body">
-<div class="regular-line">When finding all callers of a function, first inspect its definition and wrapper modules to identify aliases, re-exports, and renamed references. Then use Grep to search for every exposed name across the codebase, rather than searching only for the original function name.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>14. Structured Extraction – Handling Amendments</summary><div class="topic-body">
-<div class="regular-line">Design extraction schemas to preserve multiple values for amended fields, including their source locations and effective dates. This enables the system to distinguish original terms from amendments and determine which value is currently applicable instead of arbitrarily selecting one.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>15. Structured Extraction – Preventing Hallucinated Values</summary><div class="topic-body">
-<div class="regular-line">Explicitly instruct Claude to return null when information is not directly stated in the source document, even if a plausible value could be inferred. Nullable JSON schema fields alone do not prevent hallucinations; prompt instructions must enforce evidence-based extraction.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>16. Code Exploration – Incremental Architecture Discovery</summary><div class="topic-body">
-<div class="regular-line">For understanding large codebases, start with targeted Grep searches to locate relevant entry points, then follow imports, function calls, and dependencies incrementally. This approach minimizes unnecessary context consumption and builds an accurate architectural understanding without exploring unrelated services.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>17. Research Pipeline – Dynamic Subagent Routing</summary><div class="topic-body">
-<div class="regular-line">The coordinator should assess each query's complexity and dynamically select only the subagents needed to complete it. Simple factual questions may require one agent, while complex research may need multiple agents, avoiding both unnecessary execution and rigid routing rules.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>18. Structured Extraction – Confidence-Based Human Review</summary><div class="topic-body">
-<div class="regular-line">Have Claude produce field-level confidence scores and calibrate review thresholds using a labeled validation dataset. Prioritize low-confidence extractions for human review, since semantic errors can pass JSON schema validation even when all required fields are present.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>19. Customer Support – Clarification Before Escalation</summary><div class="topic-body">
-<div class="regular-line">When a frustrated customer requests immediate human support but the issue has not yet been investigated, acknowledge their frustration and ask one targeted question to identify the problem before escalating. Avoid unnecessary investigation or repeated questions, and honor an explicit escalation request if the customer insists.</div>
-</div></details>
-<details class="topic quiz-topic" open><summary>20. Code Exploration – Dynamic Task Decomposition</summary><div class="topic-body">
-<div class="regular-line">For debugging complex issues (e.g., intermittent HTTP 500 errors), dynamically generate investigation subtasks based on findings from each exploration step. Follow the actual execution path through routing, middleware, business logic, and database layers instead of assigning fixed parallel investigations before understanding the problem.</div>
-</div></details>
+<div class="major-body quiz-grid">
+<div class="quiz-card">
+<h3 class="quiz-card-title">1. PreToolUse Hooks – Regex Matching</h3>
+<div class="quiz-card-text">Regex matchers without anchors (e.g., /refund/) match any tool name containing the substring, including issue_refund_note. Use ^ and $ for exact matching (/^refund$/) or a literal matcher (refund) to target only the intended tool.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">2. Claude Code CLI – Non-Interactive Mode</h3>
+<div class="quiz-card-text">When running Claude Code in CI/CD environments (e.g., GitHub Actions), always use -p (--print) to enable non-interactive execution. Without -p, Claude starts an interactive session and may hang waiting for terminal input until timeout.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">3. Skills – argument-hint</h3>
+<div class="quiz-card-text">The argument-hint field in SKILL.md frontmatter displays expected arguments in the slash-command autocomplete menu (e.g., argument-hint: [issue-number]). It improves usability without changing skill execution or validating arguments.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">4. Agentic Loop – Model-Driven Decisions</h3>
+<div class="quiz-card-text">After a tool executes, append its tool_result to the conversation and send it back to Claude. This allows Claude to independently decide whether to retry, call another tool, or finish, instead of relying on hardcoded application logic.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">5. MCP Servers – Reserved Names</h3>
+<div class="quiz-card-text">Claude Code reserves certain MCP server names, including computer-use, workspace, and claude-in-chrome. Custom MCP servers using reserved names are rejected or skipped, so they must use unique names.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">6. PostToolUse Hooks – Output Replacement</h3>
+<div class="quiz-card-text">Use updatedToolOutput in PostToolUse hooks to replace tool output for both built-in and MCP tools. The legacy updatedMCPToolOutput field only supports MCP tools, while additionalContext adds information rather than replacing output.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">7. CLAUDE.md – File Imports</h3>
+<div class="quiz-card-text">Using @path/to/file in CLAUDE.md imports the referenced file's contents into context. Wrap the path in backticks (e.g., <code>@docs/legacy-notes.md</code>) to display it as literal text without triggering an import.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">8. Structured Outputs – False Positive Analysis</h3>
+<div class="quiz-card-text">Add a detected_pattern field to structured findings to record the specific code construct or pattern that triggered each detection. This enables grouping dismissed findings by pattern, identifying false-positive trends, and improving detection accuracy.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">9. PreToolUse Hooks – permissionDecision</h3>
+<div class="quiz-card-text">PreToolUse hooks support three permission decisions: allow (execute automatically), ask (request human approval), and deny (block execution). Use allow for low-risk read-only operations (e.g., masked order history) and ask for high-risk irreversible actions (e.g., refunds), with identity verification enforced separately when required.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">10. Research Pipeline – Parallel Subagent Execution</h3>
+<div class="quiz-card-text">For independent tasks (e.g., analyzing multiple legal precedents), the coordinator should spawn parallel subagents and aggregate their results before synthesis. Keeping orchestration at the coordinator level improves latency, observability, debugging, and control compared to allowing subagents to spawn nested agents.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">11. Customer Support – Resolution Before Escalation</h3>
+<div class="quiz-card-text">When a customer requests human support but the issue is already confirmed as immediately resolvable, acknowledge their frustration and offer to resolve it directly or escalate. Do not automatically escalate when a verified solution is available, but respect the customer's choice.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">12. Tool Choice – Enforcing Tool Execution Order</h3>
+<div class="quiz-card-text">Use tool_choice: {"type": "tool", "name": "extract_metadata"} to force a specific tool call when prerequisite data must be extracted first. After receiving the result, allow subsequent turns to call dependent tools; forcing the same tool on every API request prevents the workflow from progressing.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">13. Code Exploration – Tracking Function Aliases</h3>
+<div class="quiz-card-text">When finding all callers of a function, first inspect its definition and wrapper modules to identify aliases, re-exports, and renamed references. Then use Grep to search for every exposed name across the codebase, rather than searching only for the original function name.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">14. Structured Extraction – Handling Amendments</h3>
+<div class="quiz-card-text">Design extraction schemas to preserve multiple values for amended fields, including their source locations and effective dates. This enables the system to distinguish original terms from amendments and determine which value is currently applicable instead of arbitrarily selecting one.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">15. Structured Extraction – Preventing Hallucinated Values</h3>
+<div class="quiz-card-text">Explicitly instruct Claude to return null when information is not directly stated in the source document, even if a plausible value could be inferred. Nullable JSON schema fields alone do not prevent hallucinations; prompt instructions must enforce evidence-based extraction.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">16. Code Exploration – Incremental Architecture Discovery</h3>
+<div class="quiz-card-text">For understanding large codebases, start with targeted Grep searches to locate relevant entry points, then follow imports, function calls, and dependencies incrementally. This approach minimizes unnecessary context consumption and builds an accurate architectural understanding without exploring unrelated services.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">17. Research Pipeline – Dynamic Subagent Routing</h3>
+<div class="quiz-card-text">The coordinator should assess each query's complexity and dynamically select only the subagents needed to complete it. Simple factual questions may require one agent, while complex research may need multiple agents, avoiding both unnecessary execution and rigid routing rules.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">18. Structured Extraction – Confidence-Based Human Review</h3>
+<div class="quiz-card-text">Have Claude produce field-level confidence scores and calibrate review thresholds using a labeled validation dataset. Prioritize low-confidence extractions for human review, since semantic errors can pass JSON schema validation even when all required fields are present.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">19. Customer Support – Clarification Before Escalation</h3>
+<div class="quiz-card-text">When a frustrated customer requests immediate human support but the issue has not yet been investigated, acknowledge their frustration and ask one targeted question to identify the problem before escalating. Avoid unnecessary investigation or repeated questions, and honor an explicit escalation request if the customer insists.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">20. Code Exploration – Dynamic Task Decomposition</h3>
+<div class="quiz-card-text">For debugging complex issues (e.g., intermittent HTTP 500 errors), dynamically generate investigation subtasks based on findings from each exploration step. Follow the actual execution path through routing, middleware, business logic, and database layers instead of assigning fixed parallel investigations before understanding the problem.</div>
+</div>
 </div>
 </details>
 
 <h2 class="section-heading exam-heading">Practice Exams</h2>
-<details class="major exam1-section" open>
-<summary>Exam 1 · Practice date: October 12, 2026 at 04:04 PM</summary>
+<details class="major exam1-section">
+<summary>Exam 1 &middot; <span class="exam-score">%61</span> &middot; Practice date: October 12, 2026 at 04:04 PM</summary>
 <div class="major-body">
 <div class="exam1-intro">
 Key lessons from the mistakes in the first practice exam. Each note focuses on the idea that would help identify the correct answer next time.
@@ -624,8 +659,8 @@ Key lessons from the mistakes in the first practice exam. Each note focuses on t
 </div>
 </details>
 
-<details class="major exam1-section" id="exam2" open>
-<summary>Exam 2 &middot; Practice date: October 24, 2026 at 03:18 PM</summary>
+<details class="major exam1-section" id="exam2">
+<summary>Exam 2 &middot; <span class="exam-score">%70</span> &middot; Practice date: October 24, 2026 at 03:18 PM</summary>
 <div class="major-body">
 <div class="exam1-intro">
 Key lessons from the mistakes and marked questions in the second practice exam. Each note highlights the distinction that makes the correct answer easier to recognize.
@@ -660,5 +695,11 @@ Key lessons from the mistakes and marked questions in the second practice exam. 
 </details>
 
 </div>
+<script>
+  document.querySelectorAll('.exam-score').forEach(score => {
+    const percentage = Number(score.textContent.replace('%', '').trim());
+    score.closest('summary').classList.toggle('exam-passed', percentage >= 72);
+  });
+</script>
 </body>
 </html>
