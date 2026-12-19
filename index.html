@@ -694,6 +694,97 @@ Key lessons from the mistakes and marked questions in the second practice exam. 
 </div>
 </details>
 
+<details class="major exam1-section" id="exam3">
+<summary>Exam 3 &middot; <span class="exam-score">%85</span> &middot; Practice date: December 16, 2026 at 03:46 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 51 out of 60 correct in 1 hour 23 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Use Workflows for Fixed Paths, Agents for Ambiguous Work</div>
+<div class="exam1-card-text">When the required tool sequence is known in advance, use a predefined workflow. For example, order status always calls <code>get_customer</code> followed by <code>lookup_order</code>. Keep the model-driven agent loop for returns and disputes, where the next step depends on intermediate results.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Fork When a Subagent Truly Needs the Full Conversation</div>
+<div class="exam1-card-text">If a delegated task must see the complete conversation so far, spawn the subagent as a fork. A standard subagent starts with isolated context. Passing the parent's session ID or compacting the parent session leaves that isolation in place.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Use a Staging Backend When Replaying Writes</div>
+<div class="exam1-card-text">A session fork copies conversation history. Any refund already issued in production remains in effect. Use staging or another safe backend when replaying flows that contain writes.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Put Input Rules and Empty-Result Meaning in the Tool Description</div>
+<div class="exam1-card-text">Document the expected input format with a concrete example such as <code>ORD-48213</code>. State that an empty lookup means no order matched. Reserve error flags and automatic retries for appropriate failure cases.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Preserve Provenance During Compaction</div>
+<div class="exam1-card-text">When similar entities are discussed, keep each fact linked to its source entity and originating tool result. A refund amount without the order ID can lead the agent to refund the wrong order. Preserve the amount, order ID, and originating <code>lookup_order</code> result together.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. PreToolUse Deny Has Priority Over Allow</div>
+<div class="exam1-card-text">When multiple <code>PreToolUse</code> hooks return conflicting decisions, <strong>deny wins</strong>. Keep refund caps and other mandatory checks synchronous so they can block a tool call before it executes.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Avoid Over-Prompting Tool Usage</div>
+<div class="exam1-card-text">Strong wording like “CRITICAL”, “MUST”, or “before every response” can make Claude overuse a tool. Describe when the tool is useful with a prompt such as “Use Grep when a question is about code in this repository.”</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Use Examples to Verify a General Rule</div>
+<div class="exam1-card-text">Few-shot examples can lead the model to hardcode the cases it sees. Tell Claude to create a general solution that works for all valid inputs and use the examples to verify the result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Remove paths When a Rule Must Load at Session Start</div>
+<div class="exam1-card-text">A rule with a <code>paths</code> field loads when Claude accesses a matching file. Remove the field so the conventions are available from the first message of every session.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. A Correct Glob Is Still On-Demand</div>
+<div class="exam1-card-text">A valid glob such as <code>terraform/**/*.tf</code> scopes the rule to matching files. Project rule globs resolve from the directory containing <code>.claude</code>. Remove <code>paths</code> if the Terraform conventions must load at session start.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Isolate Verbose Discovery in the Explore Subagent</div>
+<div class="exam1-card-text">Delegate large, read-only Grep and Read investigations to Explore and bring a concise summary back into the main conversation. This leaves room for design work. Plan mode still collects search output in the main context.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. A Successful Empty Result Is a Finding</div>
+<div class="exam1-card-text">When a search succeeds with zero matches, record that result for the query and corpus searched. Broaden the search if needed or report the coverage gap. Use backoff for transient access failures such as timeouts.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Keep the Coordinator as the Relay in Multi-Agent Systems</div>
+<div class="exam1-card-text">In a hub-and-spoke design, pass each subagent's findings through the coordinator before synthesis. The coordinator can see which evidence was forwarded and handle partial results, timeouts, and missing evidence consistently.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">14. When Edit Cannot Match Uniquely, Read Then Write</div>
+<div class="exam1-card-text">A non-unique Edit match is deterministic. When only one repeated block should change, Read the whole file, update the intended block, then Write the complete file. <code>replace_all</code> changes every matching block.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">15. Non-Fork Subagents Need Relevant Context in Their Prompt</div>
+<div class="exam1-card-text">A standard subagent starts with an isolated context. Put the relevant findings, source list, constraints, and task details directly in its delegation prompt so it can pick up the work.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">16. Improve Tool Selection by Improving the Tool Description</div>
+<div class="exam1-card-text">If Claude chooses Grep over an MCP tool such as <code>query_findings</code>, document what the MCP tool returns, specify the parameter format, and show example queries. A clear description helps Claude decide when and how to call it.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">17. Force a Prerequisite Tool Only for the Turn That Needs It</div>
+<div class="exam1-card-text">Force <code>extract_metadata</code> with <code>tool_choice</code> on the first request to guarantee extraction. Switch follow-up requests back to <code>auto</code> so Claude can select enrichment tools after receiving the extraction result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">18. Validate Business Rules in Code</div>
+<div class="exam1-card-text">A schema can enforce field presence, types, and enums. Check totals against line items and verify customer and vendor fields with business rules in code. Retry with the specific validation error and the original source when it contains the information needed for correction.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">19. Keep Semantic Checks Even with Strict Tool Use</div>
+<div class="exam1-card-text">Strict tool use enforces the declared types and required fields. Two valid dates can still be placed in the wrong fields. Keep application checks such as <code>invoice_date &lt;= due_date</code> to flag invalid date order.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">20. Recover Batch Failures by custom_id and Fix the Bad Input</div>
+<div class="exam1-card-text">Match each result to its request using <code>custom_id</code>, since batch results can arrive out of order. If oversized documents cause <code>invalid_request_error</code>, split the failed documents into smaller chunks and submit only those chunks in a new batch.</div>
+</div>
+</div>
+</div>
+</details>
+
 </div>
 <script>
   document.querySelectorAll('.exam-score').forEach(score => {
