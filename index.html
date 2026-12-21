@@ -628,7 +628,7 @@ code {
 
 <h2 class="section-heading exam-heading">Practice Exams</h2>
 <details class="major exam1-section">
-<summary>Exam 1 &middot; <span class="exam-score">%61</span> &middot; Practice date: October 12, 2026 at 04:04 PM</summary>
+<summary>Exam 1 Attempt 1 &middot; <span class="exam-score">%61</span> &middot; Practice date: October 12, 2026 at 04:04 PM</summary>
 <div class="major-body">
 <div class="exam1-intro">
 Failed with 37 out of 60 correct in 1 hour 37 minutes. The passing score was 72%.
@@ -663,7 +663,7 @@ Key lessons from the mistakes in the first practice exam. Each note focuses on t
 </details>
 
 <details class="major exam1-section" id="exam2">
-<summary>Exam 2 &middot; <span class="exam-score">%70</span> &middot; Practice date: October 24, 2026 at 03:18 PM</summary>
+<summary>Exam 2 Attempt 1 &middot; <span class="exam-score">%70</span> &middot; Practice date: October 24, 2026 at 03:18 PM</summary>
 <div class="major-body">
 <div class="exam1-intro">
 Failed with 42 out of 60 correct in 1 hour 38 minutes. The passing score was 72%.
@@ -701,7 +701,7 @@ Key lessons from the mistakes and marked questions in the second practice exam. 
 </details>
 
 <details class="major exam1-section" id="exam3">
-<summary>Exam 3 &middot; <span class="exam-score">%85</span> &middot; Practice date: December 16, 2026 at 03:46 PM</summary>
+<summary>Exam 3 Attempt 1 &middot; <span class="exam-score">%85</span> &middot; Practice date: December 16, 2026 at 03:46 PM</summary>
 <div class="major-body">
 <div class="exam1-intro">
 Passed with 51 out of 60 correct in 1 hour 23 minutes. The passing score was 72%.
@@ -786,6 +786,89 @@ Passed with 51 out of 60 correct in 1 hour 23 minutes. The passing score was 72%
 <div class="exam1-card">
 <div class="exam1-card-title">20. Recover Batch Failures by custom_id and Fix the Bad Input</div>
 <div class="exam1-card-text">Match each result to its request using <code>custom_id</code>, since batch results can arrive out of order. If oversized documents cause <code>invalid_request_error</code>, split the failed documents into smaller chunks and submit only those chunks in a new batch.</div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="major exam1-section" id="exam1-attempt2">
+<summary>Exam 1 Attempt 2 &middot; <span class="exam-score">%90</span> &middot; Practice date: December 20, 2026 at 04:01 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 54 out of 60 correct in 1 hour 22 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Scope Terraform Conventions with a Path Rule</div>
+<div class="exam1-card-text">Put the conventions in a Markdown file under <code>.claude/rules/</code> with <code>paths: [&quot;terraform/**/*&quot;]</code> in its YAML frontmatter. The rule loads when Claude works with a matching file. Subfolders organize rule files, and the existing <code>PreToolUse</code> hook enforces the <code>terraform apply</code> block.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Fork the Audit and Apply Style Guidance Inline</div>
+<div class="exam1-card-text">Set <code>context: fork</code> on <code>/license-audit</code> and ask it to return a short verdict. Its dependency scans stay in the subagent. Keep <code>/api-style</code> inline so the conventions are available where Claude edits the current file. Use <code>allowed-tools</code> to pre-approve tool use during the skill invocation.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Move Occasional Procedures into Skills</div>
+<div class="exam1-card-text">Keep coding rules in <code>CLAUDE.md</code> and move the 70-line dependency upgrade procedure into <code>.claude/skills/</code>. The selected <code>@path</code> import would still load the entire procedure with <code>CLAUDE.md</code>. A skill brings in the full procedure when invoked.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Read the Extraction from the Tool Input</div>
+<div class="exam1-card-text">Find the <code>tool_use</code> block for the extraction tool and read its <code>input</code> object directly. A text block can appear first. With <code>tool_choice: auto</code>, handle the case where the response contains no call to the extraction tool.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Pass Compact Evidence to Reconciliation</div>
+<div class="exam1-card-text">Define the first-pass output around extracted values, short evidence quotes, and page references. Keep each value paired with its evidence so reconciliation can verify it under a tight context budget. Full source passages and lengthy reasoning crowd out the fields the next stage needs.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. Supply the Missing Vendor Registry Record</div>
+<div class="exam1-card-text">A date-format error is retryable because the invoice contains the date. The tax ID exists only in the vendor registry, so supply the matching record or retrieve it with a lookup tool before extracting again. Few-shot examples help recognize layouts when the value is present in the source.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Return Client Tool Results in the Next User Message</div>
+<div class="exam1-card-text">After <code>fetch_file</code> runs, append a <code>user</code> message immediately after the assistant's tool call. Put the file contents in a <code>tool_result</code> block and set its <code>tool_use_id</code> to the original <code>tool_use</code> block's ID. Resend the conversation history with the appended result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Run CI Reviews in Print Mode</div>
+<div class="exam1-card-text">Use <code>claude -p &quot;Review this change&quot;</code> so the runner gets the response and the process exits. Use <code>--output-format json</code> with print mode if the pipeline needs to parse the result. Permission flags govern tool approvals during the run.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Normalize MCP Results in PostToolUse</div>
+<div class="exam1-card-text">Match a <code>PostToolUse</code> hook to the CI MCP tools and replace their outputs with one format before Claude sees them. Convert timestamps to a single representation and map each server's status codes to explicit build states. The mapping runs in code on every matched result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. Describe When Corpus Search Adds Value</div>
+<div class="exam1-card-text">Describe <code>search_corpus</code> as a way to find ranked passages with source citations and page numbers for research questions. That gives Claude a reason to select it when it needs evidence for a report. Grep remains useful for exact strings and identifiers in local files.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Close Evidence Gaps Before Writing the Report</div>
+<div class="exam1-card-text">Have the coordinator compare the draft synthesis with the research plan, delegate targeted searches for thin sections, and run synthesis again with the added evidence. For the grid-storage report, the next search should focus on hydrogen. Keeping the loop with the coordinator makes the extra rounds visible and lets it cap them.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. Choose the Next Subagent from Intermediate Results</div>
+<div class="exam1-card-text">Give the coordinator the research goal and let it choose the next delegation after reading each result. A web-only request can finish after search, while document analysis can uncover a gap that justifies another search. The selected keyword classifier commits to a route before that evidence exists.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Grep for Citation Identifiers, Then Read the Matches</div>
+<div class="exam1-card-text">Search <code>src/</code> with Grep for terms such as <code>citation</code> and <code>page_number</code>, then read the relevant definitions and call sites to trace the handoff. The selected Glob tool matches filenames and paths. Grep searches the file contents where those identifiers appear.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">14. Pass Findings Through the Coordinator</div>
+<div class="exam1-card-text">Have the analysis subagent return its findings to the coordinator, which includes the relevant findings and citations in the synthesis prompt. A standard subagent starts with fresh conversation context. The coordinator can verify which evidence was forwarded and spot missing material before synthesis.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">15. Create New Subtasks as the Topic Develops</div>
+<div class="exam1-card-text">Start with the subtopics the coordinator can identify and use each round of findings to add targeted assignments. When a source reveals an unexpected dependency or research area, create a new subtask for it. The discoveries determine how the original task is decomposed further.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">16. Assign Distinct Subtopics Before Parallel Research</div>
+<div class="exam1-card-text">Give the web search and document analysis subagents explicit, non-overlapping scopes. This preserves parallel execution and avoids paying for duplicate investigation. Serial execution would still require the coordinator to pass prior findings or specify scope because each standard subagent starts with its own context.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">17. Put Citation Rules in the Subagent's Own Prompt</div>
+<div class="exam1-card-text">Define the citation format in the document analysis subagent's <code>AgentDefinition</code> prompt so it applies on every call. Put the document paths and other task-specific details in the delegation prompt. The <code>model: inherit</code> setting selects the parent's model.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">18. Persist Findings and Task Status Across Compaction</div>
+<div class="exam1-card-text">As each subagent finishes, record its task status, exact figures, and source references in a scratchpad file. Have the coordinator re-read it after compaction before assigning more work or quoting a figure. The file preserves details independently of the compacted conversation.</div>
 </div>
 </div>
 </div>
