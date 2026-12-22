@@ -874,6 +874,89 @@ Passed with 54 out of 60 correct in 1 hour 22 minutes. The passing score was 72%
 </div>
 </details>
 
+<details class="major exam1-section" id="exam2-attempt2">
+<summary>Exam 2 Attempt 2 &middot; <span class="exam-score">%83</span> &middot; Practice date: December 22, 2026 at 11:36 AM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 50 out of 60 correct in 1 hour 37 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Use a Recursive Glob for Tests Across Directories</div>
+<div class="exam1-card-text">Set <code>paths: [&quot;**/*.test.tsx&quot;]</code> in <code>.claude/rules/testing.md</code> so the rule also applies to files such as <code>src/components/Button.test.tsx</code>. A bare <code>*.test.tsx</code> covers root-level matches. The recursive glob keeps testing conventions scoped to test files wherever they live.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Reference the Existing Spec Before Generating Tests</div>
+<div class="exam1-card-text">Reference the payment module's existing spec with <code>@path</code> and ask Claude to add only uncovered cases. The spec contents show which behaviors already have assertions. A directory reference provides file names, while the specific file reference supplies the coverage Claude needs to compare.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Resume a Migration from a Durable Manifest</div>
+<div class="exam1-card-text">Record each module's status in a shared manifest as subagents finish their assignments. On restart, have the coordinator read the manifest and dispatch the unfinished modules. A per-module record gives the coordinator a concrete checkpoint for recovery after a crash.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Explain the Verdict in Each Review Example</div>
+<div class="exam1-card-text">Add a short rationale to each <code>report</code> or <code>skip</code> example. Explain why swallowing an exception hides a failure and why recording and rethrowing it may be acceptable. The rationale gives the reviewer a decision rule it can apply to unfamiliar handlers.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Send Interacting Findings Together</div>
+<div class="exam1-card-text">Give Claude all three findings in the shared retry helper in one message so it can design a consistent fix. Each change can affect the others, so fixing them one at a time can undo earlier work. Handle the unrelated single-line findings independently.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. Pause Review Categories That Produce Too Much Noise</div>
+<div class="exam1-card-text">Remove the low-precision documentation and naming categories from the review prompt while keeping the reliable correctness and security checks. Revise the noisy categories' criteria and try them on a labeled sample before restoring them. This keeps useful findings visible while improving the rules that caused the noise.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Give Reviewers Explicit Report and Skip Criteria</div>
+<div class="exam1-card-text">Replace the 90% confidence instruction with concrete categories. Ask the reviewer to report logic defects, security issues, and broken edge cases, and to skip naming, import order, and accepted local patterns. A score threshold leaves the reviewer guessing which kinds of findings the team considers actionable.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Normalize Ticket References to a Canonical Format</div>
+<div class="exam1-card-text">Specify the tracker format, such as <code>PROJ-482</code>, and give rules for converting variants in the pull request text. For example, normalize <code>proj 482</code> to <code>PROJ-482</code> and resolve <code>#482</code> when the project key is known. Preserve the project key so the link builder can identify the issue.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Calibrate Confidence Before Routing Findings</div>
+<div class="exam1-card-text">Compare the model's confidence scores with a set of findings developers have labeled true or false. Use the observed error rates to choose which findings get a second look. Requiring a numeric field in the schema ensures that a score is present. Its reliability comes from the comparison with labeled outcomes.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. Approve the Plan to Start Implementation</div>
+<div class="exam1-card-text">Once the developer agrees with the shared fixture design, approve the plan and let Claude implement it. Continuing in the same session with an approval option that preserves context lets Claude reuse what it learned about the module dependencies during planning.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Pre-Approve Write for the Skill Invocation</div>
+<div class="exam1-card-text">Add <code>allowed-tools: Write</code> to the scaffolding skill's <code>SKILL.md</code> frontmatter. This scopes the approval to the turn that invokes the skill. Tools outside the list continue through the normal permission flow.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. Enable AskUserQuestion for Requirements Interviews</div>
+<div class="exam1-card-text">Add <code>AskUserQuestion</code> to the Agent SDK agent's explicit tool list and handle the questions through the application's <code>canUseTool</code> callback. This lets the agent ask the engineer about the legacy service's caching requirements before implementation.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Allow the Coordinator to Invoke Subagents</div>
+<div class="exam1-card-text">Add <code>Agent</code>, called <code>Task</code> in older SDK versions, to the coordinator's <code>allowedTools</code> list for the unattended run. The coordinator calls the delegation tool. Each subagent's own tool list controls what it can do once started.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">14. Check the Migration Target Inside PreToolUse</div>
+<div class="exam1-card-text">Match the migration tool by name and inspect <code>tool_input.target</code> inside the synchronous hook. Deny production calls with a reason that directs the agent to hand the migration off to a DBA. Let staging and development calls proceed through the normal permission flow.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">15. Replace Verbose Bash Output with updatedToolOutput</div>
+<div class="exam1-card-text">Return the test summary through <code>hookSpecificOutput.updatedToolOutput</code> in the <code>PostToolUse</code> hook, using the Bash tool's output shape. <code>additionalContext</code> and a block reason add information alongside the original result. Output replacement is what reduces the text sent to the model.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">16. Explore Shared Packages Once Before Delegating</div>
+<div class="exam1-card-text">Have the coordinator inspect the shared core packages and include the resulting summary in every module's delegation prompt. Then run the module explorations in parallel with distinct scopes. This gives each subagent the shared background before any of them repeats the discovery work.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">17. Give Session Forks Separate Working Directories</div>
+<div class="exam1-card-text">Run each billing-dispute strategy in its own working directory. A fork copies conversation history into a new session, while files remain shared if both branches use the same directory. Separate directories keep one branch's notes from appearing in the other branch's exploration.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">18. Return Business-Rule Rejections as MCP Tool Errors</div>
+<div class="exam1-card-text">Catch the refund rejection in the tool handler and return an MCP tool result with <code>isError: true</code> and the violated rule. For example, state that the requested refund exceeds the order total. Use JSON-RPC protocol errors for invalid requests or unknown tools so business-rule failures reach the agent in the tool result it reads.</div>
+</div>
+</div>
+</div>
+</details>
+
 </div>
 <script>
   document.querySelectorAll('.exam-score').forEach(score => {
