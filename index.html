@@ -633,9 +633,6 @@ code {
 <div class="exam1-intro">
 Failed with 37 out of 60 correct in 1 hour 37 minutes. The passing score was 72%.
 </div>
-<div class="exam1-intro">
-Key lessons from the mistakes in the first practice exam. Each note focuses on the idea that would help identify the correct answer next time.
-</div>
 <div class="exam1-grid">
 <div class="exam1-card"><div class="exam1-card-title">1. max_tokens Is Not a Normal Finish</div><div class="exam1-card-text">If stop_reason is max_tokens, Claude did not finish the response. Increase max_tokens and retry so you can receive the complete tool call or answer. The key is to treat max_tokens as an incomplete run, not as success.</div></div>
 <div class="exam1-card"><div class="exam1-card-title">2. Detect Completion from SDK State, Not Text</div><div class="exam1-card-text">Do not decide that an agent finished because its text contains a phrase such as “Research complete.” Use the Agent SDK termination state instead. A success subtype means the loop ended normally, while error_max_turns means the run stopped because it hit the turn limit.</div></div>
@@ -667,9 +664,6 @@ Key lessons from the mistakes in the first practice exam. Each note focuses on t
 <div class="major-body">
 <div class="exam1-intro">
 Failed with 42 out of 60 correct in 1 hour 38 minutes. The passing score was 72%.
-</div>
-<div class="exam1-intro">
-Key lessons from the mistakes and marked questions in the second practice exam. Each note highlights the distinction that makes the correct answer easier to recognize.
 </div>
 <div class="exam1-grid">
 <div class="exam1-card"><div class="exam1-card-title">1. Capture Everything, Then Route by Confidence</div><div class="exam1-card-text">Do not suppress uncertain review findings at generation time, because real bugs may disappear with them. Report every potential issue with a confidence value, then send low-confidence findings to a separate verification pass. The key distinction is coverage during discovery versus filtering during routing.</div></div>
