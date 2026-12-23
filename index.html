@@ -951,6 +951,69 @@ Passed with 50 out of 60 correct in 1 hour 37 minutes. The passing score was 72%
 </div>
 </details>
 
+<details class="major exam1-section" id="exam4">
+<summary>Exam 4 Attempt 1 &middot; <span class="exam-score">%91</span> &middot; Practice date: December 23, 2026 at 12:44 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 55 out of 60 correct in 1 hour 17 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Retry With the Specific Validation Error</div>
+<div class="exam1-card-text">Send the original pull request description and the exact validation error on retry. A wrong date format or a value placed in the wrong field can often be fixed within one or two retries. Schema validation checks structure. If the source omits a value, further retries can produce an invented value that still passes validation.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Commit Directory-Specific Conventions in a Local CLAUDE.md</div>
+<div class="exam1-card-text">Put the team's mobile conventions in <code>packages/mobile/CLAUDE.md</code> and commit the file. Claude loads the conventions when it works with files in that directory. A skill can package an optional workflow, while these conventions are required whenever teammates work on mobile files.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Move Scattered Test Conventions Into Path-Scoped Rules</div>
+<div class="exam1-card-text">Keep universal standards in the project <code>CLAUDE.md</code> and move test-only conventions into a <code>.claude/rules/</code> file whose YAML frontmatter sets <code>paths</code> to a glob matching tests across the repository. Imports organize the source files and still expand into project context. Unscoped rules also load at launch.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Replace Keyword Triggers With the Actual Tool Condition</div>
+<div class="exam1-card-text">Replace the instruction to call <code>run_tests</code> whenever testing is mentioned with plain guidance to use it when tests need to run. A request to locate test files calls for a file search. Few-shot examples would still compete with the mandatory keyword rule, so correct the instruction that causes the misrouting.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Give Investigation Agents a Goal and Quality Criteria</div>
+<div class="exam1-card-text">Describe what the legacy-system investigation must establish and what evidence the final report needs. Let the agent choose its tools and steps based on the repository it finds. Use a numbered sequence when the order of operations matters.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. Pass Prior Findings to Standard Subagents Explicitly</div>
+<div class="exam1-card-text">A non-fork subagent starts with project <code>CLAUDE.md</code>, its own system prompt, and the delegation prompt. Include earlier findings and relevant file paths in the delegation. The parent conversation and earlier tool results are outside the subagent's starting context.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Apply Test Rules Across the Repository With One Glob</div>
+<div class="exam1-card-text">When tests live next to source files, use one <code>.claude/rules/</code> file with a <code>paths</code> glob for those test files. The rule loads when Claude works with a match, keeping test guidance out of unrelated work and avoiding copies in every test directory.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Check Coverage When Decomposing a Task</div>
+<div class="exam1-card-text">For a catalog of all external integrations, assign owners for database and message-queue connections as well as REST clients, webhooks, and HTTP middleware. Each subagent can complete its assignment correctly while the catalog still has gaps. Broader Grep patterns leave those categories outside the assigned scope.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Call Investigation Tools When Context Is Insufficient</div>
+<div class="exam1-card-text">Replace the requirement to call a tool before every reply with guidance to investigate when needed. A follow-up already answered by the conversation can be answered directly. A short question can still require a fresh lookup, so use the information available to decide.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. Route Subagent Handoffs Through the Coordinator</div>
+<div class="exam1-card-text">Have the explorer return its findings to the coordinator. The coordinator reviews them, handles errors, and passes the relevant findings in the generator's prompt. A shared scratchpad can hold intermediate work, but using it as the handoff would bypass those checks.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Limit Each Subagent's Available Tools</div>
+<div class="exam1-card-text">Set the <code>tools</code> field in each <code>AgentDefinition</code> to the tools the role needs. This controls which tools appear in that subagent's session. Session-level <code>allowedTools</code> pre-approves calls for the listed tools and serves a different purpose.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. Escalate Source-Usage Policy Gaps</div>
+<div class="exam1-card-text">If the source policy covers public sites and a licensed repository but says nothing about a login-protected third-party site, pause and ask an authorized human to decide. Flag the exact gap. The repository's license applies to that repository, and a refusal that cites a nonexistent rule misstates the policy.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Describe What an MCP Tool Uniquely Returns</div>
+<div class="exam1-card-text">State when to use each MCP tool, what it returns, and which indexed research data it can access. Explain what the curated index provides beyond local file reads and searches. This gives the agent a concrete reason to choose the indexed tool for research and use Read or Grep for local files.</div>
+</div>
+</div>
+</div>
+</details>
+
 </div>
 <script>
   document.querySelectorAll('.exam-score').forEach(score => {
