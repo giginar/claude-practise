@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Claude Certified Developer – Foundations (CCDV-F) Exam Notes</title>
+<style>
+:root {
+  --bg:#0f1117;
+  --panel:#171b26;
+  --panel2:#1d2230;
+  --text:#f4f6fa;
+  --muted:#b8c0cf;
+  --border:#364058;
+  --domain:#ad82ff;
+  --topic:#55dec6;
+  --gold:#f4c95d;
+  --quiz:#6fb1ff;
+
+  --qa-bg:#202532;
+  --qa-border:#6f7c92;
+
+  --anti-bg:#2d2025;
+  --anti-border:#ff7891;
+
+  --tip-bg:#1c2d28;
+  --tip-border:#49e0bd;
+
+  --valid-bg:#1d2936;
+  --valid-border:#6fb1ff;
+  --shadow:0 16px 40px rgba(0,0,0,.22);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(173,130,255,.10), transparent 28rem),
+    radial-gradient(circle at 88% 12%, rgba(85,222,198,.07), transparent 24rem),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height:1.58;
+}
+.wrap {
+  width:min(1120px, calc(100% - 32px));
+  margin:0 auto;
+  padding:30px 0 68px;
+}
+h1 {
+  margin:0 0 10px;
+  color:#fff;
+  font-size:clamp(2rem, 4vw, 3.35rem);
+  line-height:1.05;
+  letter-spacing:-.035em;
+}
+.eyebrow {
+  margin:8px 0 10px;
+  color:var(--topic);
+  font-size:.78rem;
+  font-weight:850;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.lead {
+  max-width:760px;
+  margin:0 0 20px;
+  color:var(--muted);
+  font-size:1.04rem;
+}
+.back-link {
+  margin-right:auto;
+  align-self:center;
+  color:var(--topic);
+  font-size:.9rem;
+  font-weight:700;
+  text-decoration:none;
+}
+.back-link:hover, .back-link:focus-visible { text-decoration:underline; }
+.toolbar {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  gap:10px;
+  padding:12px 0 16px;
+  background:linear-gradient(var(--bg) 78%, transparent);
+}
+button {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px 12px;
+  font-weight:750;
+  cursor:pointer;
+}
+button:hover { filter:brightness(1.12); transform:translateY(-1px); }
+button:focus-visible, summary:focus-visible {
+  outline:3px solid rgba(111,177,255,.55);
+  outline-offset:3px;
+}
+
+.section-heading {
+  margin:42px 0 16px;
+  font-size:2rem;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-.025em;
+}
+.cheat-heading { color:var(--gold); }
+.quiz-heading { color:var(--quiz); }
+.exam-heading { color:#ffb86b; }
+
+details {
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+summary {
+  list-style:none;
+}
+summary::-webkit-details-marker { display:none; }
+summary::after {
+  content:"+";
+  float:right;
+  margin-left:14px;
+  color:currentColor;
+  font-size:1.12em;
+  line-height:1;
+}
+details[open] > summary::after { content:"−"; }
+.major {
+  margin:14px 0;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+.major > summary {
+  cursor:pointer;
+  user-select:none;
+  padding:16px 18px;
+  font-size:1.43rem;
+  font-weight:850;
+  color:var(--domain);
+  background:rgba(173,130,255,.09);
+}
+.domain-cheat > summary {
+  color:var(--gold);
+  background:rgba(244,201,93,.07);
+}
+.domain-quiz > summary {
+  color:var(--quiz);
+  background:rgba(111,177,255,.07);
+}
+.major-body {
+  padding:3px 16px 15px;
+}
+
+.topic {
+  margin:12px 0;
+  background:var(--panel2);
+  border-color:#3a455e;
+}
+.topic[open] { border-color:#4a5876; }
+.topic > summary {
+  cursor:pointer;
+  user-select:none;
+  padding:12px 14px;
+  color:var(--topic);
+  font-size:1.08rem;
+  font-weight:800;
+}
+.topic-body { padding:8px 14px 16px; }
+
+/* ALL QUESTIONS: screenshot-style Q/A card */
+.qa-card {
+  margin:14px 0;
+  padding:13px 14px 12px;
+  background:var(--qa-bg);
+  border-left:4px solid var(--qa-border);
+  border-radius:9px;
+}
+.qa-card:hover, .rule-card:hover, .exam1-card:hover {
+  border-color:#53617e;
+  transform:translateY(-1px);
+}
+.question-text {
+  color:#fff;
+  font-weight:850;
+  margin-bottom:5px;
+}
+.question-text::before {
+  content:"Q";
+  display:inline-grid;
+  place-items:center;
+  width:1.55rem;
+  height:1.55rem;
+  margin-right:.55rem;
+  border-radius:50%;
+  background:rgba(111,177,255,.15);
+  color:var(--quiz);
+  font-size:.76rem;
+}
+.answer-text {
+  color:#f1f3f7;
+}
+.answer-line + .answer-line {
+  margin-top:4px;
+}
+
+/* ALL ANTIPATTERNS: red/pink screenshot-style card */
+.callout.antipattern-card {
+  margin:14px 0;
+  padding:12px 14px;
+  background:var(--anti-bg);
+  border:1px solid rgba(255,120,145,.22);
+  border-left:4px solid var(--anti-border);
+  border-radius:9px;
+  color:#fff;
+}
+
+/* ALL EXAM TIPS: green screenshot-style card */
+.callout.examtip-card {
+  margin:14px 0;
+  padding:12px 14px;
+  background:var(--tip-bg);
+  border:1px solid rgba(73,224,189,.20);
+  border-left:4px solid var(--tip-border);
+  border-radius:9px;
+  color:#fff;
+}
+.callout-label {
+  display:inline-block;
+  margin-right:.35rem;
+  font-weight:900;
+  letter-spacing:.015em;
+}
+.examtip-card .callout-label { color:var(--tip-border); }
+.antipattern-card .callout-label { color:var(--anti-border); }
+.valid-card .callout-label { color:var(--valid-border); }
+
+.callout.valid-card {
+  margin:12px 0;
+  padding:11px 13px;
+  background:var(--valid-bg);
+  border-left:4px solid var(--valid-border);
+  border-radius:9px;
+}
+.regular-line {
+  margin:10px 0;
+  color:#f1f3f7;
+}
+.regular-line strong { color:#fff; }
+.golden-label {
+  margin:13px 0 9px;
+  color:var(--gold);
+  font-weight:900;
+}
+.rule-card {
+  margin:9px 0;
+  padding:9px 11px;
+  background:rgba(244,201,93,.055);
+  border-left:3px solid var(--gold);
+  border-radius:7px;
+}
+.rule-card strong { color:var(--gold); }
+code {
+  background:#0b0d12;
+  border:1px solid #2c3240;
+  border-radius:5px;
+  padding:1px 5px;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:.93em;
+  overflow-wrap:anywhere;
+}
+@media (max-width:700px) {
+  .wrap { width:calc(100% - 20px); padding-top:22px; }
+  .major > summary { font-size:1.2rem; }
+  .major-body { padding-left:10px; padding-right:10px; }
+  .toolbar { flex-wrap:wrap; }
+}
+
+.exam1-section{
+  margin-top:14px;
+}
+.exam1-section > summary{
+  color:#ffb86b;
+  background:rgba(255,184,107,.08);
+}
+.exam1-section > summary.exam-passed {
+  color:#49e0bd;
+  background:rgba(73,224,189,.08);
+}
+.exam1-intro{
+  margin:0 0 18px;
+  color:#cbd2df;
+  font-size:1rem;
+}
+.exam1-grid, .quiz-grid {
+  display:grid;
+  gap:12px;
+}
+.quiz-grid {
+  padding-top:15px;
+}
+.exam1-card, .quiz-card {
+  background:var(--panel2);
+  border:1px solid #3a455e;
+  border-left:4px solid #ffb86b;
+  border-radius:10px;
+  padding:13px 15px 14px;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.quiz-card {
+  border-color:#4a5876;
+}
+.exam1-card-title, .quiz-card-title {
+  color:#fff;
+  font-weight:850;
+  margin:0 0 6px;
+  font-size:1.04rem;
+}
+.quiz-card-title {
+  color:var(--quiz);
+}
+.exam1-card-text, .quiz-card-text {
+  color:#eef1f6;
+  line-height:1.58;
+}
+.quiz-card-text {
+  color:#f1f3f7;
+}
+
+</style>
+</head><body><main class="wrap"><div class="toolbar">
+  <a class="back-link" href="index.html">? All exams</a>
+<button onclick="document.querySelectorAll('details').forEach(d =&gt; d.open = true)">Expand all</button>
+<button onclick="document.querySelectorAll('details').forEach(d =&gt; d.open = false)">Collapse all</button>
+</div><div class="eyebrow">Study Guide · CCDV-F</div><h1>Claude Certified Developer – Foundations Exam Notes</h1><p class="lead">Concise review notes, exam tips, anti-patterns, and cheat sheets for the CCDV-F exam.</p>
+<details class="major domain-main"><summary>Domain 1: Agents and Workflows</summary><div class="major-body">
+<details class="topic"><summary>Workflow vs. Agentic Architecture</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">When is a workflow a better fit than an agent?</div><div class="answer-text"><div class="answer-line">When steps are known, auditable and repeatable. Put routing and sequencing in code rather than delegating them to the model.</div></div></div>
+<div class="qa-card"><div class="question-text">When should the model control the next step?</div><div class="answer-text"><div class="answer-line">When the next action depends on observations and cannot be enumerated reliably; bound the search with iteration, time and cost limits.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Adding a coordinator and several agents to a simple deterministic transformation creates needless latency and failure points.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Use the simplest architecture that meets the requirements; make autonomy proportional to uncertainty.</div></div>
+</details>
+<details class="topic"><summary>Runtime and Subagent Design</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How do you choose between a custom loop, Agent SDK and Managed Agents?</div><div class="answer-text"><div class="answer-line">A custom Messages API loop provides control over state and execution; Agent SDK supplies an agent harness; Managed Agents reduces orchestration infrastructure ownership. Compare sandboxing, state, tool availability and data handling.</div></div></div>
+<div class="qa-card"><div class="question-text">What makes a useful subagent boundary?</div><div class="answer-text"><div class="answer-line">An independent task with clear input, narrow tools, expected output and explicit error reporting; the coordinator checks coverage and combines results.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Assuming every subagent inherits all prior tool outputs.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Pass relevant context explicitly and isolate independent tasks.</div></div>
+</details>
+<details class="topic"><summary>Hooks and Agent Construction</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Where should a mandatory check run?</div><div class="answer-text"><div class="answer-line">In application authorization or a pre-execution hook that can deny the action; enforce the same policy at the backend.</div></div></div>
+<div class="qa-card"><div class="question-text">What belongs in an agent definition?</div><div class="answer-text"><div class="answer-line">A clear purpose, the tools needed for that role, instructions, model configuration where supported, and an output contract.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Relying on a system prompt to guarantee that a forbidden write is never attempted.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Policies that must hold under adversarial input require executable enforcement.</div></div>
+</details>
+<details class="topic"><summary>Loop Termination and Recovery</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How does a client-tool loop continue?</div><div class="answer-text"><div class="answer-line">On <code>tool_use</code>, execute authorized calls, preserve the assistant content and append user <code>tool_result</code> blocks with matching <code>tool_use_id</code> values; repeat within a budget.</div></div></div>
+<div class="qa-card"><div class="question-text">Which stop conditions require extra handling?</div><div class="answer-text"><div class="answer-line"><code>end_turn</code> ends a normal turn. Check for incomplete output on <code>max_tokens</code>. Handle <code>refusal</code> separately. For <code>pause_turn</code>, send the assistant content back to continue the server-side loop within budget.</div></div></div>
+<div class="qa-card"><div class="question-text">What if Claude requests two client tools in one turn?</div><div class="answer-text"><div class="answer-line">Keep the complete assistant message. Start the next user message with both <code>tool_result</code> blocks, each matched by <code>tool_use_id</code>. Report a failed call with <code>is_error: true</code>.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Searching generated text for “done” or treating every stop as success.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Branch on documented stop reasons; treat budgets, failures and final output validation separately.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 2: Applications and Integration</summary><div class="major-body">
+<details class="topic"><summary>Messages API and Content Blocks</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How are instructions, conversation and content represented?</div><div class="answer-text"><div class="answer-line">Use the top-level system field for system guidance, messages with user/assistant roles, and typed content blocks for text, images, documents or tools as supported.</div></div></div>
+<div class="qa-card"><div class="question-text">How are tool results associated with requests?</div><div class="answer-text"><div class="answer-line">Return <code>tool_result</code> with the exact <code>tool_use_id</code>. Preserve complete assistant tool-use blocks, then supply the corresponding results.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Sending tool results as an unrelated plain-text user reply.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Keep roles, content block types and tool IDs intact throughout the integration.</div></div>
+</details>
+<details class="topic"><summary>Streaming and Terminal Events</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">When can a streaming request be considered finished?</div><div class="answer-text"><div class="answer-line"><code>content_block_stop</code> closes one block. Read <code>stop_reason</code> from <code>message_delta</code> and wait for <code>message_stop</code> to confirm the message has ended.</div></div></div>
+<div class="qa-card"><div class="question-text">How should streamed tool input be handled?</div><div class="answer-text"><div class="answer-line">Accumulate the input JSON deltas for the correct content-block index, parse only once complete, then validate and authorize before execution.</div></div></div>
+<div class="qa-card"><div class="question-text">What if the stream closes before <code>message_stop</code>?</div><div class="answer-text"><div class="answer-line">Treat the response as incomplete. Check whether any side effects already occurred before retrying.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Executing a partially streamed tool argument or treating the first block end as the message end.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Finalize the message at its terminal event and handle interruption explicitly.</div></div>
+</details>
+<details class="topic"><summary>Vision, Files and Structured API Responses</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">When should you reuse a file reference?</div><div class="answer-text"><div class="answer-line">For repeated supported file inputs, upload once and reuse the returned file identifier if appropriate; verify format support, access and retention requirements first.</div></div></div>
+<div class="qa-card"><div class="question-text">Does a schema guarantee correct business facts?</div><div class="answer-text"><div class="answer-line">No. Structured output constrains shape; validate semantic requirements, authorization and refusal/truncation cases separately.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Assuming uploaded files or model-produced values are inherently trustworthy.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Validate both the API response and the application-level contract.</div></div>
+</details>
+<details class="topic"><summary>Realtime vs. Batch Processing</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">When should Message Batches be used?</div><div class="answer-text"><div class="answer-line">For independent, asynchronous tasks that can wait for completion, such as offline evaluations or document labeling. Match results using custom IDs and handle per-request failures.</div></div></div>
+<div class="qa-card"><div class="question-text">When is realtime processing preferable?</div><div class="answer-text"><div class="answer-line">Interactive chat, synchronous workflow gates and tasks whose next request depends on the previous result.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Putting a user-facing blocking response into a batch job without a completion workflow.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Use batches for delay-tolerant independent work, realtime calls for dependencies and immediate feedback.</div></div>
+</details>
+<details class="topic"><summary>Application Boundary and Session State</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Where should the API key and access checks live?</div><div class="answer-text"><div class="answer-line">On a trusted backend. Users authenticate to the application, which authorizes actions and calls Claude with scoped credentials.</div></div></div>
+<div class="qa-card"><div class="question-text">Does the Messages API remember previous requests automatically?</div><div class="answer-text"><div class="answer-line">The standard Messages API takes conversation state from the supplied messages. Your app owns history and persistence; stateful agent runtimes have different contracts.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Storing the authoritative session only in a browser or trusting client-provided tenant identifiers.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Own state, identity and authorization at the application boundary.</div></div>
+</details>
+<details class="topic"><summary>Configuration and CI/CD</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What needs versioning for reproducibility?</div><div class="answer-text"><div class="answer-line">Prompt templates, model identifiers, evaluation data, settings and relevant plugin or tool dependencies. Record versions in traces and deploy through tested configuration.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you separate configuration across environments?</div><div class="answer-text"><div class="answer-line">Use environment-specific credentials, permissions and overrides; validate configuration in CI and promote tested artifacts rather than copying production secrets.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Updating an unpinned model alias in production without regression testing.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Treat prompts and model configuration as deployable, testable artifacts.</div></div>
+</details>
+<details class="topic"><summary>API Errors and Resilience</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Which failures should be retried?</div><div class="answer-text"><div class="answer-line">Retry rate-limited or temporary overload/transient network errors with bounded backoff and jitter; honor <code>Retry-After</code> when supplied. Fix invalid inputs or credentials rather than blindly retrying.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you avoid duplicate side effects after a timeout?</div><div class="answer-text"><div class="answer-line">Track a request or business idempotency key at the tool boundary, reconcile operation status and return the stored outcome on duplicate requests.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Retrying all HTTP errors with identical inputs or replaying a payment after an uncertain timeout.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Classify errors; retry only when safe, bounded and beneficial.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 3: Claude Code</summary><div class="major-body">
+<details class="topic"><summary>Sessions, Project Guidance and Modes</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How do you continue work versus start fresh?</div><div class="answer-text"><div class="answer-line">Resume a relevant session for continuity; start a fresh one for unrelated work, independent review or exhausted context. Summarize transferable findings when needed.</div></div></div>
+<div class="qa-card"><div class="question-text">Where should persistent guidance be placed?</div><div class="answer-text"><div class="answer-line">Keep shared project rules in repository <code>CLAUDE.md</code> or scoped rules; keep user-specific preferences in personal configuration. Use settings and permissions for enforced controls.</div></div></div>
+<div class="qa-card"><div class="question-text">Which mode fits a read-only investigation?</div><div class="answer-text"><div class="answer-line">Use Plan Mode to inspect the project and propose changes. Review the plan before enabling edits. For a noninteractive CI request, use <code>claude -p</code> with narrowly scoped permissions.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Putting security enforcement solely into <code>CLAUDE.md</code>, or always granting bypass permissions in CI.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Use instructions to guide behavior and permission controls to constrain execution.</div></div>
+</details>
+<details class="topic"><summary>Extension Selection</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">When are Skills, hooks and subagents appropriate?</div><div class="answer-text"><div class="answer-line">Skills package repeatable knowledge or workflows; hooks run on lifecycle events; subagents delegate isolated work; plugins bundle distributable components.</div></div></div>
+<div class="qa-card"><div class="question-text">How do path-scoped rules reduce context usage?</div><div class="answer-text"><div class="answer-line">Rules scoped to relevant files provide conventions when needed instead of loading every subsystem's instructions for every task.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Writing a new MCP service for a local instruction-only workflow, or using a Skill as an authorization boundary.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Choose the extension that solves the actual problem with the smallest operational footprint.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 4: Eval, Testing, and Debugging</summary><div class="major-body">
+<details class="topic"><summary>Evaluations and Golden Sets</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What belongs in a useful evaluation?</div><div class="answer-text"><div class="answer-line">A representative labeled dataset, an explicit rubric or expected behavior, measurable thresholds, edge cases and regression checks.</div></div></div>
+<div class="qa-card"><div class="question-text">When can an LLM judge be used?</div><div class="answer-text"><div class="answer-line">For nuanced semantic outputs after assessing agreement with human labels; use deterministic checks for exact constraints and review calibration failures.</div></div></div>
+<div class="qa-card"><div class="question-text">Which grader should check an extracted invoice total?</div><div class="answer-text"><div class="answer-line">Compare the parsed amount and currency with the expected values in code. Reserve a calibrated model judge for qualitative criteria such as clarity.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Evaluating only easy successful examples or accepting a judge's scores without calibration.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Build tests from the actual failure and business goal, not from convenient examples.</div></div>
+</details>
+<details class="topic"><summary>Failure Diagnosis</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How do you distinguish an integration fault from a model fault?</div><div class="answer-text"><div class="answer-line">Inspect raw requests, responses, stop reasons, retrieved context, tool inputs and outputs. Reproduce with controlled variables before adjusting prompts.</div></div></div>
+<div class="qa-card"><div class="question-text">What should happen after identifying a failure?</div><div class="answer-text"><div class="answer-line">Fix the earliest causal defect, add the reproduction to the regression suite and rerun existing tests to avoid new failures.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Adding “be more accurate” to fix broken JSON parsing or a missing retrieval result.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Debug traces before changing the model or prompt.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 5: Model Selection and Optimization</summary><div class="major-body">
+<details class="topic"><summary>Tokens, Context and Reasoning Effort</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Why can identical calls produce different outputs?</div><div class="answer-text"><div class="answer-line">Generation is probabilistic; even low randomness settings do not promise absolute repeatability. Test distributions or required invariants rather than assuming identical prose.</div></div></div>
+<div class="qa-card"><div class="question-text">When should you increase reasoning effort?</div><div class="answer-text"><div class="answer-line">When complex reasoning is the measured bottleneck and the extra cost or latency is acceptable. Keep simple extraction or routing at a lower effective budget.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Using maximum reasoning for all requests or treating the context window as free memory.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Allocate reasoning and context to the difficulty of the task.</div></div>
+</details>
+<details class="topic"><summary>Model Tier and Release Planning</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How do you select a model tier?</div><div class="answer-text"><div class="answer-line">Benchmark realistic workloads and choose the least expensive tier meeting required quality and latency. Route difficult cases to a stronger tier where justified.</div></div></div>
+<div class="qa-card"><div class="question-text">How should a new model version be introduced?</div><div class="answer-text"><div class="answer-line">Pin the tested version where possible, run regression evaluations on the candidate, compare quality and costs, canary rollout and retain rollback options.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Replacing every model with the newest or largest version because it is newer.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Select and upgrade by measured outcomes, not by model prestige.</div></div>
+</details>
+<details class="topic"><summary>Prompt Caching and Token Economics</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Why do repeated requests miss the cache?</div><div class="answer-text"><div class="answer-line">Caching is prefix-based: changes earlier in the prefix can prevent reuse. Put stable tools and instructions first, then shared documents, then per-request data.</div></div></div>
+<div class="qa-card"><div class="question-text">When are multiple breakpoints useful?</div><div class="answer-text"><div class="answer-line">When stable content and frequently changing shared context have different reuse patterns; use a rolling or automatic breakpoint where supported for growing conversations.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you prove a cost optimization worked?</div><div class="answer-text"><div class="answer-line">Compare usage counters for uncached input, cache writes, cache reads and output, and measure cost per successful task alongside latency.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you count input tokens when caching is active?</div><div class="answer-text"><div class="answer-line">Add <code>input_tokens</code>, <code>cache_creation_input_tokens</code> and <code>cache_read_input_tokens</code>. Apply the corresponding rate to each category when estimating cost.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Setting a cache breakpoint after unique user input, then changing the TTL to fix zero hits.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Optimize the dominant measured token cost first; cache reusable prefixes.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 6: Prompt and Context Engineering</summary><div class="major-body">
+<details class="topic"><summary>Long-Running Context</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What should be removed when a session becomes bloated?</div><div class="answer-text"><div class="answer-line">Redundant tool output and irrelevant material; compact historical work while preserving decisions, unresolved work, constraints and critical evidence.</div></div></div>
+<div class="qa-card"><div class="question-text">When is a fresh session or isolated subagent better?</div><div class="answer-text"><div class="answer-line">When tasks are independent, historical context introduces bias, or summary compaction cannot provide a clean boundary.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Keeping every raw log or document forever because the context window is large.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Keep relevant context, not maximum context; persist durable state outside the conversation.</div></div>
+</details>
+<details class="topic"><summary>Prompt Revision</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What makes a prompt revision effective?</div><div class="answer-text"><div class="answer-line">Describe the observed behavior gap, clarify scope and acceptance criteria, use representative examples when needed, and verify the change with regressions.</div></div></div>
+<div class="qa-card"><div class="question-text">Where should trusted behavior instructions go?</div><div class="answer-text"><div class="answer-line">Use the relevant system or application-controlled guidance; label user inputs and retrieved documents as data. Authorization must still be enforced outside the model.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Adding long generic instructions or many examples without testing the failure.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Revise the specific failing instruction and evaluate the resulting behavior.</div></div>
+</details>
+<details class="topic"><summary>Structured Outputs and Defensive Parsing</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How do you protect a downstream parser?</div><div class="answer-text"><div class="answer-line">Use supported schema-constrained output, check the stop reason, parse defensively and validate fields against business invariants.</div></div></div>
+<div class="qa-card"><div class="question-text">How should missing or invalid values be handled?</div><div class="answer-text"><div class="answer-line">Use explicit nullable or not-found representation where appropriate; ask for required input or route invalid output to a bounded recovery path.</div></div></div>
+<div class="qa-card"><div class="question-text">Can a schema-valid response still be wrong?</div><div class="answer-text"><div class="answer-line">Yes. A valid date string can precede the order date. Check the relationship between fields before saving the record.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Extracting JSON from arbitrary prose using brittle substring matching.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> A valid JSON shape is not proof of semantic correctness.</div></div>
+</details>
+<details class="topic"><summary>Grounding and Citations</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">When should full documents be supplied versus retrieved passages?</div><div class="answer-text"><div class="answer-line">Use full context for small, stable sets when affordable; retrieval for large or frequently updated corpora. Measure retrieval recall and citation accuracy.</div></div></div>
+<div class="qa-card"><div class="question-text">How should an unsupported question be answered?</div><div class="answer-text"><div class="answer-line">Return an explicit not-found or uncertainty response. Cite supporting source locations and verify that evidence actually supports the claim.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Inventing a citation to make an unsupported answer look credible.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Ground claims in supplied evidence; abstain when evidence is missing.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 7: Security and Safety</summary><div class="major-body">
+<details class="topic"><summary>Prompt Injection and Untrusted Data</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What is indirect prompt injection?</div><div class="answer-text"><div class="answer-line">Instructions embedded in content obtained from a document, webpage, tool response or other data source. Treat that content as untrusted data rather than authority.</div></div></div>
+<div class="qa-card"><div class="question-text">Which controls reduce its impact?</div><div class="answer-text"><div class="answer-line">Narrow tool permissions and data access, inspect inputs and outputs, separate sensitive actions, and require confirmation or deterministic authorization where needed.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Giving an agent broad credentials and assuming an injection warning in its prompt is enough.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Untrusted content cannot grant privileges or override application policy.</div></div>
+</details>
+<details class="topic"><summary>Deterministic Guardrails</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Where should destructive actions be blocked?</div><div class="answer-text"><div class="answer-line">Before execution, through backend authorization, validated tool arguments and explicit approval for high-impact operations; deny by default when critical checks fail.</div></div></div>
+<div class="qa-card"><div class="question-text">Why is least privilege essential even with hooks?</div><div class="answer-text"><div class="answer-line">It limits harm when a policy check is missing, a component is compromised or an unexpected path bypasses the intended workflow.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Giving read-only agents unrestricted shell access.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Enforce critical policy at the actual action boundary, with least privilege and defense in depth.</div></div>
+</details>
+<details class="topic"><summary>Credential Handling</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How should API keys be managed?</div><div class="answer-text"><div class="answer-line">Use server-side secret storage, workspace-scoped credentials, environment separation, access monitoring and rotation; use administrative keys only for administrative purposes.</div></div></div>
+<div class="qa-card"><div class="question-text">What happens if a secret is exposed?</div><div class="answer-text"><div class="answer-line">Revoke or rotate it, investigate usage and logs, remove it from tracked history where appropriate, and prevent recurrence with secret scanning.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Embedding an API key in an Angular application, repository or client bundle.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Never distribute production credentials to untrusted clients or model context.</div></div>
+</details></div>
+</details>
+<details class="major domain-main"><summary>Domain 8: Tools and MCP</summary><div class="major-body">
+<details class="topic"><summary>Tool Contracts</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What makes a robust tool definition?</div><div class="answer-text"><div class="answer-line">Explain when the tool is appropriate, its arguments with types and examples, boundaries, output contract and expected errors. Validate arguments in the implementation.</div></div></div>
+<div class="qa-card"><div class="question-text">How should a tool report failure?</div><div class="answer-text"><div class="answer-line">Return a structured, actionable result that distinguishes missing data, invalid input, denied access and temporary service failure. Keep sensitive diagnostic details out of model-visible errors.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Forcing a vague tool to be called more often instead of fixing its ambiguous contract.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Design the tool so Claude can choose it, call it and recover correctly.</div></div>
+</details>
+<details class="topic"><summary>MCP Server Development</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What are tools, resources and prompts in MCP?</div><div class="answer-text"><div class="answer-line">Tools expose callable capabilities; resources expose contextual data; prompts provide reusable interaction templates. Hosts decide how these capabilities are surfaced.</div></div></div>
+<div class="qa-card"><div class="question-text">When should <code>stdio</code> or HTTP transport be used?</div><div class="answer-text"><div class="answer-line"><code>stdio</code> suits a locally launched server; Streamable HTTP suits remote services with appropriate authentication, authorization, TLS and deployment controls.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Assuming every connected MCP server is trusted or exposing a remote server without access checks.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> MCP standardizes capability discovery and interaction; it does not replace security controls.</div></div>
+</details>
+<details class="topic"><summary>Choosing a Capability Mechanism</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">How do you choose a built-in tool, custom tool, Skill or MCP server?</div><div class="answer-text"><div class="answer-line">Use built-ins for supported generic operations, custom tools for application-specific actions, Skills for procedural guidance, and MCP when a reusable integration should be exposed across compatible hosts.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you keep a large tool catalog manageable?</div><div class="answer-text"><div class="answer-line">Expose relevant tools, scope roles, consolidate overlapping interfaces and use progressive discovery if supported; measure selection errors and token costs.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Exposing every internal endpoint to every agent on every request.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Minimize the visible capability set while preserving the task's required coverage.</div></div>
+</details></div>
+</details>
+<h2 class="section-heading cheat-heading">Cheat Sheets</h2>
+<details class="major domain-cheat"><summary>Domain 1: Agents and Workflows</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Use the simplest architecture that meets the requirements; make autonomy proportional to uncertainty.</div>
+<div class="rule-card"><strong>R2:</strong> Pass relevant context explicitly and isolate independent tasks.</div>
+<div class="rule-card"><strong>R3:</strong> Policies that must hold under adversarial input require executable enforcement.</div>
+<div class="rule-card"><strong>R4:</strong> Branch on documented stop reasons; treat budgets, failures and final output validation separately.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 2: Applications and Integration</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Keep roles, content block types and tool IDs intact throughout the integration.</div>
+<div class="rule-card"><strong>R2:</strong> Finalize the message at its terminal event and handle interruption explicitly.</div>
+<div class="rule-card"><strong>R3:</strong> Validate both the API response and the application-level contract.</div>
+<div class="rule-card"><strong>R4:</strong> Use batches for delay-tolerant independent work, realtime calls for dependencies and immediate feedback.</div>
+<div class="rule-card"><strong>R5:</strong> Own state, identity and authorization at the application boundary.</div>
+<div class="rule-card"><strong>R6:</strong> Treat prompts and model configuration as deployable, testable artifacts.</div>
+<div class="rule-card"><strong>R7:</strong> Classify errors; retry only when safe, bounded and beneficial.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 3: Claude Code</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Use instructions to guide behavior and permission controls to constrain execution.</div>
+<div class="rule-card"><strong>R2:</strong> Choose the extension that solves the actual problem with the smallest operational footprint.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 4: Eval, Testing, and Debugging</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Build tests from the actual failure and business goal, not from convenient examples.</div>
+<div class="rule-card"><strong>R2:</strong> Debug traces before changing the model or prompt.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 5: Model Selection and Optimization</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Allocate reasoning and context to the difficulty of the task.</div>
+<div class="rule-card"><strong>R2:</strong> Select and upgrade by measured outcomes, not by model prestige.</div>
+<div class="rule-card"><strong>R3:</strong> Optimize the dominant measured token cost first; cache reusable prefixes.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 6: Prompt and Context Engineering</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Keep relevant context, not maximum context; persist durable state outside the conversation.</div>
+<div class="rule-card"><strong>R2:</strong> Revise the specific failing instruction and evaluate the resulting behavior.</div>
+<div class="rule-card"><strong>R3:</strong> A valid JSON shape is not proof of semantic correctness.</div>
+<div class="rule-card"><strong>R4:</strong> Ground claims in supplied evidence; abstain when evidence is missing.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 7: Security and Safety</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Untrusted content cannot grant privileges or override application policy.</div>
+<div class="rule-card"><strong>R2:</strong> Enforce critical policy at the actual action boundary, with least privilege and defense in depth.</div>
+<div class="rule-card"><strong>R3:</strong> Never distribute production credentials to untrusted clients or model context.</div></div>
+</details>
+<details class="major domain-cheat"><summary>Domain 8: Tools and MCP</summary><div class="major-body"><div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Design the tool so Claude can choose it, call it and recover correctly.</div>
+<div class="rule-card"><strong>R2:</strong> MCP standardizes capability discovery and interaction; it does not replace security controls.</div>
+<div class="rule-card"><strong>R3:</strong> Minimize the visible capability set while preserving the task's required coverage.</div></div>
+</details></main></body></html>

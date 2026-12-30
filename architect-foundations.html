@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Certified Architect – Foundations (CCAR-F) Exam Notes</title>
+<style>
+:root {
+  --bg:#0f1117;
+  --panel:#171b26;
+  --panel2:#1d2230;
+  --text:#f4f6fa;
+  --muted:#b8c0cf;
+  --border:#364058;
+  --domain:#ad82ff;
+  --topic:#55dec6;
+  --gold:#f4c95d;
+  --quiz:#6fb1ff;
+
+  --qa-bg:#202532;
+  --qa-border:#6f7c92;
+
+  --anti-bg:#2d2025;
+  --anti-border:#ff7891;
+
+  --tip-bg:#1c2d28;
+  --tip-border:#49e0bd;
+
+  --valid-bg:#1d2936;
+  --valid-border:#6fb1ff;
+  --shadow:0 16px 40px rgba(0,0,0,.22);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(173,130,255,.10), transparent 28rem),
+    radial-gradient(circle at 88% 12%, rgba(85,222,198,.07), transparent 24rem),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height:1.58;
+}
+.wrap {
+  width:min(1120px, calc(100% - 32px));
+  margin:0 auto;
+  padding:30px 0 68px;
+}
+h1 {
+  margin:0 0 10px;
+  color:#fff;
+  font-size:clamp(2rem, 4vw, 3.35rem);
+  line-height:1.05;
+  letter-spacing:-.035em;
+}
+.eyebrow {
+  margin:8px 0 10px;
+  color:var(--topic);
+  font-size:.78rem;
+  font-weight:850;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.lead {
+  max-width:760px;
+  margin:0 0 20px;
+  color:var(--muted);
+  font-size:1.04rem;
+}
+.back-link {
+  margin-right:auto;
+  align-self:center;
+  color:var(--topic);
+  font-size:.9rem;
+  font-weight:700;
+  text-decoration:none;
+}
+.back-link:hover, .back-link:focus-visible { text-decoration:underline; }
+.toolbar {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  gap:10px;
+  padding:12px 0 16px;
+  background:linear-gradient(var(--bg) 78%, transparent);
+}
+button {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px 12px;
+  font-weight:750;
+  cursor:pointer;
+}
+button:hover { filter:brightness(1.12); transform:translateY(-1px); }
+button:focus-visible, summary:focus-visible {
+  outline:3px solid rgba(111,177,255,.55);
+  outline-offset:3px;
+}
+
+.section-heading {
+  margin:42px 0 16px;
+  font-size:2rem;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-.025em;
+}
+.cheat-heading { color:var(--gold); }
+.quiz-heading { color:var(--quiz); }
+.exam-heading { color:#ffb86b; }
+
+details {
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+summary {
+  list-style:none;
+}
+summary::-webkit-details-marker { display:none; }
+summary::after {
+  content:"+";
+  float:right;
+  margin-left:14px;
+  color:currentColor;
+  font-size:1.12em;
+  line-height:1;
+}
+details[open] > summary::after { content:"−"; }
+.major {
+  margin:14px 0;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+.major > summary {
+  cursor:pointer;
+  user-select:none;
+  padding:16px 18px;
+  font-size:1.43rem;
+  font-weight:850;
+  color:var(--domain);
+  background:rgba(173,130,255,.09);
+}
+.domain-cheat > summary {
+  color:var(--gold);
+  background:rgba(244,201,93,.07);
+}
+.domain-quiz > summary {
+  color:var(--quiz);
+  background:rgba(111,177,255,.07);
+}
+.major-body {
+  padding:3px 16px 15px;
+}
+
+.topic {
+  margin:12px 0;
+  background:var(--panel2);
+  border-color:#3a455e;
+}
+.topic[open] { border-color:#4a5876; }
+.topic > summary {
+  cursor:pointer;
+  user-select:none;
+  padding:12px 14px;
+  color:var(--topic);
+  font-size:1.08rem;
+  font-weight:800;
+}
+.topic-body { padding:8px 14px 16px; }
+
+/* ALL QUESTIONS: screenshot-style Q/A card */
+.qa-card {
+  margin:14px 0;
+  padding:13px 14px 12px;
+  background:var(--qa-bg);
+  border-left:4px solid var(--qa-border);
+  border-radius:9px;
+}
+.qa-card:hover, .rule-card:hover, .exam1-card:hover {
+  border-color:#53617e;
+  transform:translateY(-1px);
+}
+.question-text {
+  color:#fff;
+  font-weight:850;
+  margin-bottom:5px;
+}
+.question-text::before {
+  content:"Q";
+  display:inline-grid;
+  place-items:center;
+  width:1.55rem;
+  height:1.55rem;
+  margin-right:.55rem;
+  border-radius:50%;
+  background:rgba(111,177,255,.15);
+  color:var(--quiz);
+  font-size:.76rem;
+}
+.answer-text {
+  color:#f1f3f7;
+}
+.answer-line + .answer-line {
+  margin-top:4px;
+}
+
+/* ALL ANTIPATTERNS: red/pink screenshot-style card */
+.callout.antipattern-card {
+  margin:14px 0;
+  padding:12px 14px;
+  background:var(--anti-bg);
+  border:1px solid rgba(255,120,145,.22);
+  border-left:4px solid var(--anti-border);
+  border-radius:9px;
+  color:#fff;
+}
+
+/* ALL EXAM TIPS: green screenshot-style card */
+.callout.examtip-card {
+  margin:14px 0;
+  padding:12px 14px;
+  background:var(--tip-bg);
+  border:1px solid rgba(73,224,189,.20);
+  border-left:4px solid var(--tip-border);
+  border-radius:9px;
+  color:#fff;
+}
+.callout-label {
+  display:inline-block;
+  margin-right:.35rem;
+  font-weight:900;
+  letter-spacing:.015em;
+}
+.examtip-card .callout-label { color:var(--tip-border); }
+.antipattern-card .callout-label { color:var(--anti-border); }
+.valid-card .callout-label { color:var(--valid-border); }
+
+.callout.valid-card {
+  margin:12px 0;
+  padding:11px 13px;
+  background:var(--valid-bg);
+  border-left:4px solid var(--valid-border);
+  border-radius:9px;
+}
+.regular-line {
+  margin:10px 0;
+  color:#f1f3f7;
+}
+.regular-line strong { color:#fff; }
+.golden-label {
+  margin:13px 0 9px;
+  color:var(--gold);
+  font-weight:900;
+}
+.rule-card {
+  margin:9px 0;
+  padding:9px 11px;
+  background:rgba(244,201,93,.055);
+  border-left:3px solid var(--gold);
+  border-radius:7px;
+}
+.rule-card strong { color:var(--gold); }
+code {
+  background:#0b0d12;
+  border:1px solid #2c3240;
+  border-radius:5px;
+  padding:1px 5px;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:.93em;
+  overflow-wrap:anywhere;
+}
+@media (max-width:700px) {
+  .wrap { width:calc(100% - 20px); padding-top:22px; }
+  .major > summary { font-size:1.2rem; }
+  .major-body { padding-left:10px; padding-right:10px; }
+  .toolbar { flex-wrap:wrap; }
+}
+
+.exam1-section{
+  margin-top:14px;
+}
+.exam1-section > summary{
+  color:#ffb86b;
+  background:rgba(255,184,107,.08);
+}
+.exam1-section > summary.exam-passed {
+  color:#49e0bd;
+  background:rgba(73,224,189,.08);
+}
+.exam1-intro{
+  margin:0 0 18px;
+  color:#cbd2df;
+  font-size:1rem;
+}
+.exam1-grid, .quiz-grid {
+  display:grid;
+  gap:12px;
+}
+.quiz-grid {
+  padding-top:15px;
+}
+.exam1-card, .quiz-card {
+  background:var(--panel2);
+  border:1px solid #3a455e;
+  border-left:4px solid #ffb86b;
+  border-radius:10px;
+  padding:13px 15px 14px;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.quiz-card {
+  border-color:#4a5876;
+}
+.exam1-card-title, .quiz-card-title {
+  color:#fff;
+  font-weight:850;
+  margin:0 0 6px;
+  font-size:1.04rem;
+}
+.quiz-card-title {
+  color:var(--quiz);
+}
+.exam1-card-text, .quiz-card-text {
+  color:#eef1f6;
+  line-height:1.58;
+}
+.quiz-card-text {
+  color:#f1f3f7;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+  <a class="back-link" href="index.html">? All exams</a>
+    <button onclick="document.querySelectorAll('details').forEach(d => d.open = true)">Expand all</button>
+    <button onclick="document.querySelectorAll('details').forEach(d => d.open = false)">Collapse all</button>
+  </div>
+  <div class="eyebrow">Study Guide · CCAR-F</div>
+  <h1>Claude Certified Architect – Foundations Exam Notes</h1>
+  <p class="lead">Concise review notes, exam tips, anti-patterns, cheat sheets, and practice-exam lessons for the CCAR-F exam.</p>
+<details class="major domain-main"><summary>Domain 1: Agentic Architecture &amp; Orchestration</summary><div class="major-body">
+<details class="topic"><summary>Agentic Loop and Core API</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What is the only reliable signal for terminating an agentic loop?</div><div class="answer-text"><div class="answer-line">Check whether the API’s <code>stop_reason</code> is exactly <code>end_turn</code>.</div></div></div>
+<div class="qa-card"><div class="question-text">What two things must be appended after each tool call?</div><div class="answer-text"><div class="answer-line">Append both the original assistant message and a new user message containing the tool result.</div></div></div>
+<div class="regular-line"><strong>Common exam trap:</strong> parsing text. Always check <code>stop_reason</code>.</div>
+</div></details>
+<details class="topic"><summary>Multi-Agent Orchestration</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">If you want a coordinator to spawn subagents, which tool must be included in <code>allowedTools</code>?</div><div class="answer-text"><div class="answer-line">The <code>task</code> tool.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you run two agents at the same time?</div><div class="answer-text"><div class="answer-line">Include both <code>task</code> tool calls in a single response from the coordinator.</div></div></div>
+<div class="qa-card"><div class="question-text">What is the only context that a subagent should receive?</div><div class="answer-text"><div class="answer-line">Only the context specific to its assigned subtask.</div></div></div>
+<div class="qa-card"><div class="question-text">You have a new subagent to test, but you do not want to disrupt your main conversation. What should you use?</div><div class="answer-text"><div class="answer-line"><code>fork_session</code></div></div></div>
+</div></details>
+<details class="topic"><summary>Hooks and Programmatic Enforcement</summary><div class="topic-body">
+<div class="regular-line">If a rule must be enforced 100%, use a hook. Prompt enforcement is always wrong.</div>
+<div class="qa-card"><div class="question-text">Which rules are too critical to be left to a prompt?</div><div class="answer-text"><div class="answer-line">Any must-enforce rule needs a deterministic hook.</div></div></div>
+</div></details>
+<details class="topic"><summary>Session Management Workflows</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Is the next step determined by the plan or the result?</div><div class="answer-text"><div class="answer-line"><strong>Plan → prompt chaining.</strong> <strong>Result → dynamic adaptation.</strong></div></div></div>
+<div class="qa-card"><div class="question-text">When should you use <code>fork_session</code> versus <code>--resume</code>?</div><div class="answer-text"><div class="answer-line"><code>fork_session</code>: an experimental sandbox that does not affect the main chat but inherits its full history.</div><div class="answer-line"><code>--resume</code>: continues the main chat and inherits its full history.</div></div></div>
+<div class="qa-card"><div class="question-text">What is stale context, and how do you mitigate it?</div><div class="answer-text"><div class="answer-line"><strong>Stale context:</strong> data retrieved early in a session that may be outdated by the time it is used. Re-fetch critical data immediately before the action that uses it.</div></div></div>
+</div></details>
+</div></details>
+<details class="major domain-main"><summary>Domain 2: Tool Design &amp; MCP Integration</summary><div class="major-body">
+<details class="topic"><summary>Tool Description Best Practices</summary><div class="topic-body">
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> The most detailed answer is always the right answer.</div>
+<div class="qa-card"><div class="question-text">What six elements make a strong tool description?</div><div class="answer-text"><div class="answer-line"><strong>Clear purpose:</strong> one simple sentence explaining what the tool does.</div><div class="answer-line"><strong>Input specifications:</strong> the exact types, rules, and data formats.</div><div class="answer-line"><strong>Examples:</strong> show how the tool is used.</div><div class="answer-line"><strong>Edge cases:</strong> explain what happens with empty or unusual data.</div><div class="answer-line"><strong>Usage boundaries:</strong> state when the tool should not be used.</div><div class="answer-line"><strong>Return values:</strong> clearly describe successful and no-result responses.</div></div></div>
+<div class="qa-card"><div class="question-text">Why does the detail matter in a tool description?</div><div class="answer-text"><div class="answer-line">Because Claude literally uses these descriptions to figure out what to do. Vague descriptions cause wrong selection, missed edge cases and unexpected behavior.</div></div></div>
+<div class="qa-card"><div class="question-text">What should you document about return values?</div><div class="answer-text"><div class="answer-line">Document successful and empty results, and clearly state that an empty result means “not found,” rather than an error.</div></div></div>
+</div></details>
+<details class="topic"><summary>Structured Error Responses</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Which four fields must a structured error response have?</div><div class="answer-text"><div class="answer-line"><code>isError: boolean</code></div><div class="answer-line"><code>errorCategory: string</code></div><div class="answer-line"><code>isRetryable: boolean</code></div><div class="answer-line"><code>context: string</code></div></div></div>
+<div class="qa-card"><div class="question-text">What is the single most important difference in the response for ‘access failure’ and ‘empty result’?</div><div class="answer-text"><div class="answer-line">isError flag, access failure is true.</div></div></div>
+<div class="qa-card"><div class="question-text">When is isRetryable true and false?</div><div class="answer-text"><div class="answer-line">True for temporary transient errors that can just fix themselves. Set it to false for permanent errors like a bad password.</div></div></div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> If the question says “database is unavailable” or “connection failed,” returning <code>[]</code> is always wrong. Return <code>isError: true</code>.</div>
+</div></details>
+<details class="topic"><summary>Tool Distribution Selection</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What is the magic number of tools for an agent?</div><div class="answer-text"><div class="answer-line">4-5. 6-10 is acceptable. More is confusing.</div></div></div>
+<div class="qa-card"><div class="question-text">How do you force a specific tool to be used?</div><div class="answer-text"><div class="answer-line">tool_choice option.</div></div></div>
+<div class="regular-line"><strong><code>auto</code>:</strong> the model decides whether and which tool to use; this is the general-purpose default.</div>
+<div class="regular-line"><strong><code>any</code>:</strong> the model must use a tool but chooses which one.</div>
+<div class="regular-line"><strong><code>{"type":"tool","name":"X"}</code>:</strong> forces the model to use the specified tool.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> When the exam shows 18 tools on one agent, the right answer is always “distribute them across subagents.”</div>
+</div></details>
+<details class="topic"><summary>MCP Server Configuration</summary><div class="topic-body">
+<div class="regular-line"><strong><code>.mcp.json</code>:</strong> project-level scope; shared through Git; used for team and project tool integrations.</div>
+<div class="regular-line"><strong><code>~/.claude.json</code>:</strong> user-level scope; personal and not shared; used for individual credentials and personal tools.</div>
+<div class="qa-card"><div class="question-text">What’s the biggest mistake you can make in .mcp.json?</div><div class="answer-text"><div class="answer-line">Hardcoded secrets are a major security risk. Use environment variables ( ${ENV_VAR} ) to securely load secrets at runtime.</div></div></div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Any answer that hardcodes API keys in <code>.mcp.json</code> is always wrong. Use <code>${ENV_VAR}</code> syntax.</div>
+</div></details>
+<details class="topic"><summary>Built-in Tools</summary><div class="topic-body">
+<div class="regular-line"><strong>Six built-in tools:</strong></div>
+<div class="regular-line"><strong>Read:</strong> read file contents; use for configuration files and code review.</div>
+<div class="regular-line"><strong>Write:</strong> create new files from scratch or replace existing files.</div>
+<div class="regular-line"><strong>Edit:</strong> modify existing files; use for targeted bug fixes and feature additions.</div>
+<div class="regular-line"><strong>Bash:</strong> execute shell commands; use for tests, build systems, and installs.</div>
+<div class="regular-line"><strong>Grep:</strong> search inside files; use to find all usages of a function.</div>
+<div class="regular-line"><strong>Glob:</strong> find files by name pattern, such as <code>*.txt</code>.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> The exam often shows <code>Bash("cat file.txt")</code> or <code>Bash("grep -r …")</code>. The correct answer replaces these with <code>Read()</code> and <code>Grep()</code>.</div>
+<div class="qa-card"><div class="question-text">When is Bash the right tool?</div><div class="answer-text"><div class="answer-line">When command execution is required.</div></div></div>
+<div class="qa-card"><div class="question-text">Is there a specific built-in tool design for the exact operation?</div><div class="answer-text"><div class="answer-line">If yes, use it. If not, then maybe it’s Bash.</div></div></div>
+</div></details>
+</div></details>
+<details class="major domain-main"><summary>Domain 3: Claude Code Configuration &amp; Workflows</summary><div class="major-body">
+<details class="topic"><summary>CLAUDE.md Hierarchy</summary><div class="topic-body">
+<div class="regular-line"><strong>User level:</strong> <code>~/.claude/CLAUDE.md</code>; not stored in Git; used for personal preferences.</div>
+<div class="regular-line"><strong>Project level:</strong> <code>.claude/CLAUDE.md</code>; stored in Git; used for shared project rules.</div>
+<div class="regular-line"><strong>Directory level:</strong> <code>src/api/CLAUDE.md</code>; module-scoped; used for rules such as API authentication conventions.</div>
+<div class="regular-line">A rule defined in a specific directory overrides a more general project rule.</div>
+<div class="regular-line"><strong><code>@import</code> directive:</strong> includes external Markdown files for modular configuration, keeping files focused, logical, and maintainable.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Using one massive Markdown file or mixing personal preferences into shared configuration.</div>
+</div></details>
+<details class="topic"><summary>Custom Command Skills</summary><div class="topic-body">
+<div class="regular-line"><strong>Commands:</strong> quick shortcuts that run in the current session. Tool access cannot be restricted. Location: <code>.claude/commands/*.md</code>.</div>
+<div class="regular-line"><strong>Skills:</strong> orchestration for complex, multi-step behaviors. With a forked context, tool access can be restricted. Location: <code>.claude/skills/name/SKILL.md</code>.</div>
+<div class="regular-line"><strong><code>SKILL.md</code>:</strong> <code>context: fork</code> creates an isolated execution environment and prevents pollution of the main session. <code>allowed-tools: […]</code> restricts the skill to a specific set of tools.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Creating a powerful skill without <code>allowed-tools</code>, which gives the skill broad permissions.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> If a task needs isolation or tool restrictions, use a <strong>skill</strong>. For a simple shortcut, use a <strong>command</strong>.</div>
+</div></details>
+<details class="topic"><summary>Plan Mode Iterative Refinement</summary><div class="topic-body">
+<div class="regular-line"><strong>Plan Mode:</strong> use for multi-file architecture, unknown scope, or changes that are expensive to undo. It outlines the approach before execution.</div>
+<div class="regular-line"><strong>Direct Execution Mode:</strong> use for simple, well-defined, single-file tasks. It executes immediately without planning overhead.</div>
+<div class="regular-line"><strong>TDD, the preferred refinement pattern:</strong> 1. Write a test → 2. Run it and see it fail → 3. Implement → 4. Run it and see it pass → 5. Refine.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Using Plan Mode for simple tasks, using direct execution for multi-file architectural changes, or giving vague feedback such as “make it better.”</div>
+</div></details>
+<details class="topic"><summary>CI/CD Batch Processing</summary><div class="topic-body">
+<div class="regular-line"><strong><code>-p</code>:</strong> enables non-interactive mode; always required for CI/CD.</div>
+<div class="regular-line"><strong><code>--output-format json</code>:</strong> produces structured JSON output for automated downstream processing.</div>
+<div class="regular-line"><strong><code>--json-schema</code>:</strong> enforces a specific JSON output shape.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Reviewing generated code in the same session, which can create confirmation bias.</div>
+<div class="regular-line"><strong>Synchronous API:</strong> immediate response at the standard cost; use for blocking PR reviews and real-time feedback.</div>
+<div class="regular-line"><strong>Message Batches API:</strong> results within 24 hours at 50% lower cost; use for nightly audits and weekly scans.</div>
+</div></details>
+</div></details>
+<details class="major domain-main"><summary>Domain 4: Prompt Engineering &amp; Structured Output</summary><div class="major-body">
+<details class="topic"><summary>Explicit Criteria Instruction Design</summary><div class="topic-body">
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> “Be thorough and find all issues” has no scope or boundary. “Improve the code” has no measurable success criteria.</div>
+<div class="regular-line">The difference between a vague prompt and an explicit one is clarity and control.</div>
+<div class="regular-line">The correct criteria prompt will always be scoped, specific, structured and measurable with something like a control checklist.</div>
+<div class="qa-card"><div class="question-text">What is “alert fatigue”?</div><div class="answer-text"><div class="answer-line">Too many false positives cause developers to ignore all flags, including the real ones.</div></div></div>
+<div class="qa-card"><div class="question-text">What is the benefit of explicit criteria?</div><div class="answer-text"><div class="answer-line">They produce consistent, automatable results with a low false-positive rate, which builds developers’ trust.</div></div></div>
+</div></details>
+<details class="topic"><summary>Few-Shot Prompting</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Why is few-shot prompting important?</div><div class="answer-text"><div class="answer-line">Providing examples in the prompt to teach the model a specific task, format or style.</div></div></div>
+<div class="qa-card"><div class="question-text">How many examples should you use?</div><div class="answer-text"><div class="answer-line"><strong>0:</strong> zero-shot prompting for simple, objective tasks.</div><div class="answer-line"><strong>2–4:</strong> optimal for ambiguity and custom formats.</div><div class="answer-line"><strong>5–6:</strong> acceptable for complex edge cases.</div><div class="answer-line"><strong>7+:</strong> diminishing returns; bloats the prompt and increases cost.</div></div></div>
+<div class="regular-line">Examples should use the exact same format, cover diverse categories, and include at least one edge case.</div>
+<div class="qa-card"><div class="question-text">When is few-shot prompting most valuable?</div><div class="answer-text"><div class="answer-line">When a task is ambiguous, requires a specific output format, or has fuzzy boundaries between categories.</div></div></div>
+</div></details>
+<details class="topic"><summary>Structured Output Tool Use</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">What does <code>tool_use</code> actually guarantee?</div><div class="answer-text"><div class="answer-line">It guarantees that all required fields are present and that types and enums are valid. It does not guarantee that the values, dates, or totals are correct.</div></div></div>
+<div class="regular-line">The key is forcing the tool call, then immediately validating the output.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Assuming <code>tool_use</code> does all the work, failing to validate values, and writing unchecked output to the database.</div>
+<div class="qa-card"><div class="question-text">Why is it useful to include an “other” category in a schema’s enums?</div><div class="answer-text"><div class="answer-line">It acts as a safety net: when a value does not fit the defined categories, the model can use “other” instead of inventing a category.</div></div></div>
+</div></details>
+<details class="topic"><summary>Validation Retry Loops</summary><div class="topic-body">
+<div class="regular-line">An automated quality check process that validates output immediately and re-prompts the model with specific targeted feedback on errors.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-patterns:</strong> Generic retries such as “There is an error; try again,” reviewing work in the development session, and relying only on aggregate accuracy when one category may be failing.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Always retry with specific feedback, avoid same-session review, and use stratified metrics.</div>
+</div></details>
+</div></details>
+<details class="major domain-main"><summary>Domain 5: Context Management &amp; Reliability</summary><div class="major-body">
+<details class="topic"><summary>Context Optimization Positioning</summary><div class="topic-body">
+<div class="regular-line"><strong>Case Fact Patterns:</strong> immutable, structured reference blocks placed at the start of the context. Never summarize or compress these blocks; reference them directly in prompts.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Preserve critical details with case fact blocks. Progressive summarization always loses information. Case fact blocks are always the correct choice.</div>
+<div class="qa-card"><div class="question-text">What is the risk of progressive summarization?</div><div class="answer-text"><div class="answer-line">Repeated compression can lose critical details such as names, IDs, and amounts. Use immutable case fact blocks instead.</div></div></div>
+<div class="qa-card"><div class="question-text">What is the “lost in the middle” effect?</div><div class="answer-text"><div class="answer-line">Information in the middle of a long context is less likely to be recalled by the model. Place critical data at the beginning, as case facts, or at the end, as the current task.</div></div></div>
+<div class="regular-line">In system design, losing facts isn’t an error; it’s a failure. Architect for integrity.</div>
+</div></details>
+<details class="topic"><summary>Escalation &amp; Error Propagation</summary><div class="topic-body">
+<div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> The customer explicitly requests a human. This is deterministic and unambiguous.</div>
+<div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> A policy gap exists, and the agent cannot safely invent a new rule.</div>
+<div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> The request is outside the agent’s capabilities.</div>
+<div class="callout valid-card"><strong class="callout-label">Valid trigger:</strong> Transactions over $50 require human approval.</div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Escalating based on a model’s self-reported confidence. It is only an internal report, and the solution may still be correct.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Sentiment-based and confidence-based escalation are always wrong on the exam.</div>
+<div class="qa-card"><div class="question-text">What are five valid escalation triggers?</div><div class="answer-text"><div class="answer-line">An explicit customer request, a policy gap, a task beyond the agent’s capabilities, a business threshold being met, or repeated failures after recovery attempts.</div></div></div>
+<div class="qa-card"><div class="question-text">What are the three main anti-patterns?</div><div class="answer-text"><div class="answer-line">Negative customer sentiment, a model’s self-reported low confidence, and a long conversation duration.</div></div></div>
+<div class="qa-card"><div class="question-text">What is the number-one rule for error propagation?</div><div class="answer-text"><div class="answer-line">Never silently drop failures. Always report what happened with rich, structured context so the system can make an informed choice.</div></div></div>
+</div></details>
+<details class="topic"><summary>Context Degradation in Extended Sessions</summary><div class="topic-body">
+<div class="regular-line"><strong>Context degradation:</strong> performance diminishes as conversation history grows, potentially losing track of critical information.</div>
+<div class="regular-line"><strong>Four main solutions:</strong></div>
+<div class="regular-line"><strong><code>/compact</code>:</strong> compress conversation history to reclaim context space. Use it when the context is growing but the task is not finished.</div>
+<div class="regular-line"><strong>Scratchpad files:</strong> persist critical state in external files that survive a reset. Use them after uncovering important intermediate findings.</div>
+<div class="regular-line"><strong>Subagent delegation:</strong> let a subagent absorb verbose exploration noise when the main coordinator’s context must remain clean.</div>
+<div class="regular-line"><strong>Position-aware ordering:</strong> place critical data at the beginning or end and less important data in the middle when working with long contexts of mixed importance.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> Aggregate metrics mask failures. Always track results per category.</div>
+</div></details>
+<details class="topic"><summary>Human Review Information Provenance</summary><div class="topic-body">
+<div class="qa-card"><div class="question-text">Source: where did the data come from?</div><div class="answer-text"><div class="answer-line">For example, a database or invoice.</div></div></div>
+<div class="qa-card"><div class="question-text">Confidence: how reliable is this source?</div><div class="answer-text"><div class="answer-line">Verified data → extracted data → inferred data → estimated data.</div></div></div>
+<div class="qa-card"><div class="question-text"><code>retrieved_at</code>: when was it fetched?</div><div class="answer-text"><div class="answer-line">Enables staleness detection.</div></div></div>
+<div class="qa-card"><div class="question-text"><code>agent_id</code>: which subagent provided it?</div><div class="answer-text"><div class="answer-line">Enables conflict tracing.</div></div></div>
+<div class="callout antipattern-card"><strong class="callout-label">Anti-pattern:</strong> Arbitrarily choosing one value and ignoring the conflict.</div>
+<div class="callout examtip-card"><strong class="callout-label">Exam Tip:</strong> When subagents conflict, always use provenance to resolve the conflict. “Just pick one” is always wrong.</div>
+</div></details>
+</div></details>
+
+<h2 class="section-heading cheat-heading">Cheat Sheets</h2>
+<details class="major domain-cheat"><summary>Domain 1: Agentic Architecture &amp; Orchestration</summary><div class="major-body">
+<div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Check <code>stop_reason == "end_turn"</code>. Never parse text.</div>
+<div class="rule-card"><strong>R2:</strong> For every tool call, append both the assistant message and <code>tool_result</code> on every iteration.</div>
+<div class="rule-card"><strong>R3:</strong> Hooks are for must-enforce rules. Prompts are for style.</div>
+<div class="rule-card"><strong>R4:</strong> Pass only relevant context to subagents.</div>
+<div class="rule-card"><strong>R5:</strong> The available tools must include <code>task</code> to spawn a subagent.</div>
+<div class="rule-card"><strong>R6:</strong> Multiple <code>task</code> calls in one response run in parallel.</div>
+<div class="rule-card"><strong>R7:</strong> Use <code>--resume</code> to continue the main session and <code>fork_session</code> to branch.</div>
+<div class="rule-card"><strong>R8:</strong> Use prompt chaining for fixed tasks and dynamic agents for unknown complexity.</div>
+</div></details>
+<details class="major domain-cheat"><summary>Domain 2: Tool Design &amp; MCP Integration</summary><div class="major-body">
+<div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Tool descriptions need a purpose, input specifications, examples, and edge cases.</div>
+<div class="rule-card"><strong>R2:</strong> Use <code>isError: true</code> for a connectivity failure, such as a database outage. Never return an empty array, which signals success.</div>
+<div class="rule-card"><strong>R3:</strong> A proper error response is a structured object containing <code>isError</code>, <code>errorCategory</code>, <code>isRetryable</code>, and <code>context</code>.</div>
+<div class="rule-card"><strong>R4:</strong> The optimal number is 4–5 tools per agent. Distribute additional tools across subagents.</div>
+<div class="rule-card"><strong>R5:</strong> Never hardcode secrets. Use <code>${ENV_VAR}</code> expansion in <code>.mcp.json</code>.</div>
+<div class="rule-card"><strong>R6:</strong> Write creates, Edit modifies, Grep searches file contents, and Glob searches file names.</div>
+</div></details>
+<details class="major domain-cheat"><summary>Domain 3: Claude Code Configuration &amp; Workflows</summary><div class="major-body">
+<div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Configuration layers: personal = user, team/Git = project, and module-specific = directory. The directory layer has higher precedence.</div>
+<div class="rule-card"><strong>R2:</strong> Modular configuration: use <code>@import</code> and the <code>.claude/rules/</code> directory to split large configuration files.</div>
+<div class="rule-card"><strong>R3:</strong> Use a skill for isolation or tool restrictions and <code>context: fork</code> for a safe sandbox. Use a command for a simple shortcut.</div>
+<div class="rule-card"><strong>R4:</strong> <code>context: fork</code> runs a skill in an isolated context, keeping exploration and changes in the fork.</div>
+<div class="rule-card"><strong>R5:</strong> Use Plan Mode for large, complex, multi-file changes to review proposed actions before execution. It is excessive for simple tasks.</div>
+<div class="rule-card"><strong>R6:</strong> The <code>-p</code> flag is mandatory in non-interactive environments such as CI/CD pipelines.</div>
+<div class="rule-card"><strong>R7:</strong> Session isolation: generate in session A and review in session B. Never self-review when you need to avoid confirmation bias.</div>
+<div class="rule-card"><strong>R8:</strong> The Message Batches API offers 50% savings for non-urgent tasks when a 24-hour latency is acceptable.</div>
+</div></details>
+<details class="major domain-cheat"><summary>Domain 4: Prompt Engineering &amp; Structured Output</summary><div class="major-body">
+<div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Explicit criteria must be specific and measurable, rather than vague or subjective.</div>
+<div class="rule-card"><strong>R2:</strong> Few-shot examples: provide 2–4 high-quality examples, including at least one edge case. Seven or more can bloat the prompt.</div>
+<div class="rule-card"><strong>R3:</strong> <code>tool_use</code> guarantees structural correctness, such as valid JSON and fields, but does not guarantee semantic correctness.</div>
+<div class="rule-card"><strong>R4:</strong> To force a specific tool, use <code>tool_choice: {"type":"tool","name":"X"}</code>.</div>
+<div class="rule-card"><strong>R5:</strong> Specific retry: when a task fails, append a specific error message to the prompt before retrying.</div>
+<div class="rule-card"><strong>R6:</strong> Multi-pass strategy: Pass 1 analyzes files individually; Pass 2 analyzes cross-file interactions.</div>
+<div class="rule-card"><strong>R7:</strong> Separate sessions: generate in session A and review in session B. Never self-review when you need to avoid confirmation bias.</div>
+</div></details>
+<details class="major domain-cheat"><summary>Domain 5: Context Management &amp; Reliability</summary><div class="major-body">
+<div class="golden-label">The Golden Rules:</div>
+<div class="rule-card"><strong>R1:</strong> Case facts are immutable blocks at the start of the context. Never summarize them; this preserves critical details.</div>
+<div class="rule-card"><strong>R2:</strong> LLMs often have a “lost in the middle” problem. Put critical information at the beginning or end. For very long contexts, use <code>/compact</code> or delegate focused tasks to subagents.</div>
+<div class="rule-card"><strong>R3:</strong> Do not escalate based only on customer sentiment or a model’s self-reported low confidence.</div>
+<div class="rule-card"><strong>R4:</strong> Stratified metrics: track accuracy per document type because aggregate metrics can mask category-specific failures.</div>
+<div class="rule-card"><strong>R5:</strong> When information conflicts, use this hierarchy: verified → extracted → inferred → estimated. Always log the conflict.</div>
+</div></details>
+<h2 class="section-heading quiz-heading">Quizzes</h2>
+<details class="major domain-quiz">
+<summary>Review Questions</summary>
+<div class="major-body quiz-grid">
+<div class="quiz-card">
+<h3 class="quiz-card-title">1. PreToolUse Hooks – Regex Matching</h3>
+<div class="quiz-card-text">Regex matchers without anchors (e.g., /refund/) match any tool name containing the substring, including issue_refund_note. Use ^ and $ for exact matching (/^refund$/) or a literal matcher (refund) to target only the intended tool.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">2. Claude Code CLI – Non-Interactive Mode</h3>
+<div class="quiz-card-text">When running Claude Code in CI/CD environments (e.g., GitHub Actions), always use -p (--print) to enable non-interactive execution. Without -p, Claude starts an interactive session and may hang waiting for terminal input until timeout.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">3. Skills – argument-hint</h3>
+<div class="quiz-card-text">The argument-hint field in SKILL.md frontmatter displays expected arguments in the slash-command autocomplete menu (e.g., argument-hint: [issue-number]). It improves usability without changing skill execution or validating arguments.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">4. Agentic Loop – Model-Driven Decisions</h3>
+<div class="quiz-card-text">After a tool executes, append its tool_result to the conversation and send it back to Claude. This allows Claude to independently decide whether to retry, call another tool, or finish, instead of relying on hardcoded application logic.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">5. MCP Servers – Reserved Names</h3>
+<div class="quiz-card-text">Claude Code reserves certain MCP server names, including computer-use, workspace, and claude-in-chrome. Custom MCP servers using reserved names are rejected or skipped, so they must use unique names.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">6. PostToolUse Hooks – Output Replacement</h3>
+<div class="quiz-card-text">Use updatedToolOutput in PostToolUse hooks to replace tool output for both built-in and MCP tools. The legacy updatedMCPToolOutput field only supports MCP tools, while additionalContext adds information rather than replacing output.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">7. CLAUDE.md – File Imports</h3>
+<div class="quiz-card-text">Using @path/to/file in CLAUDE.md imports the referenced file's contents into context. Wrap the path in backticks (e.g., <code>@docs/legacy-notes.md</code>) to display it as literal text without triggering an import.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">8. Structured Outputs – False Positive Analysis</h3>
+<div class="quiz-card-text">Add a detected_pattern field to structured findings to record the specific code construct or pattern that triggered each detection. This enables grouping dismissed findings by pattern, identifying false-positive trends, and improving detection accuracy.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">9. PreToolUse Hooks – permissionDecision</h3>
+<div class="quiz-card-text">PreToolUse hooks support three permission decisions: allow (execute automatically), ask (request human approval), and deny (block execution). Use allow for low-risk read-only operations (e.g., masked order history) and ask for high-risk irreversible actions (e.g., refunds), with identity verification enforced separately when required.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">10. Research Pipeline – Parallel Subagent Execution</h3>
+<div class="quiz-card-text">For independent tasks (e.g., analyzing multiple legal precedents), the coordinator should spawn parallel subagents and aggregate their results before synthesis. Keeping orchestration at the coordinator level improves latency, observability, debugging, and control compared to allowing subagents to spawn nested agents.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">11. Customer Support – Resolution Before Escalation</h3>
+<div class="quiz-card-text">When a customer requests human support but the issue is already confirmed as immediately resolvable, acknowledge their frustration and offer to resolve it directly or escalate. Do not automatically escalate when a verified solution is available, but respect the customer's choice.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">12. Tool Choice – Enforcing Tool Execution Order</h3>
+<div class="quiz-card-text">Use tool_choice: {"type": "tool", "name": "extract_metadata"} to force a specific tool call when prerequisite data must be extracted first. After receiving the result, allow subsequent turns to call dependent tools; forcing the same tool on every API request prevents the workflow from progressing.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">13. Code Exploration – Tracking Function Aliases</h3>
+<div class="quiz-card-text">When finding all callers of a function, first inspect its definition and wrapper modules to identify aliases, re-exports, and renamed references. Then use Grep to search for every exposed name across the codebase, rather than searching only for the original function name.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">14. Structured Extraction – Handling Amendments</h3>
+<div class="quiz-card-text">Design extraction schemas to preserve multiple values for amended fields, including their source locations and effective dates. This enables the system to distinguish original terms from amendments and determine which value is currently applicable instead of arbitrarily selecting one.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">15. Structured Extraction – Preventing Hallucinated Values</h3>
+<div class="quiz-card-text">Explicitly instruct Claude to return null when information is not directly stated in the source document, even if a plausible value could be inferred. Nullable JSON schema fields alone do not prevent hallucinations; prompt instructions must enforce evidence-based extraction.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">16. Code Exploration – Incremental Architecture Discovery</h3>
+<div class="quiz-card-text">For understanding large codebases, start with targeted Grep searches to locate relevant entry points, then follow imports, function calls, and dependencies incrementally. This approach minimizes unnecessary context consumption and builds an accurate architectural understanding without exploring unrelated services.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">17. Research Pipeline – Dynamic Subagent Routing</h3>
+<div class="quiz-card-text">The coordinator should assess each query's complexity and dynamically select only the subagents needed to complete it. Simple factual questions may require one agent, while complex research may need multiple agents, avoiding both unnecessary execution and rigid routing rules.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">18. Structured Extraction – Confidence-Based Human Review</h3>
+<div class="quiz-card-text">Have Claude produce field-level confidence scores and calibrate review thresholds using a labeled validation dataset. Prioritize low-confidence extractions for human review, since semantic errors can pass JSON schema validation even when all required fields are present.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">19. Customer Support – Clarification Before Escalation</h3>
+<div class="quiz-card-text">When a frustrated customer requests immediate human support but the issue has not yet been investigated, acknowledge their frustration and ask one targeted question to identify the problem before escalating. Avoid unnecessary investigation or repeated questions, and honor an explicit escalation request if the customer insists.</div>
+</div>
+<div class="quiz-card">
+<h3 class="quiz-card-title">20. Code Exploration – Dynamic Task Decomposition</h3>
+<div class="quiz-card-text">For debugging complex issues (e.g., intermittent HTTP 500 errors), dynamically generate investigation subtasks based on findings from each exploration step. Follow the actual execution path through routing, middleware, business logic, and database layers instead of assigning fixed parallel investigations before understanding the problem.</div>
+</div>
+</div>
+</details>
+
+<h2 class="section-heading exam-heading">Practice Exams</h2>
+<details class="major exam1-section">
+<summary>Exam 1 Attempt 1 &middot; <span class="exam-score">%61</span> &middot; Practice date: October 12, 2026 at 04:04 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Failed with 37 out of 60 correct in 1 hour 37 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card"><div class="exam1-card-title">1. max_tokens Is Not a Normal Finish</div><div class="exam1-card-text">If stop_reason is max_tokens, Claude did not finish the response. Increase max_tokens and retry so you can receive the complete tool call or answer. The key is to treat max_tokens as an incomplete run, not as success.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">2. Detect Completion from SDK State, Not Text</div><div class="exam1-card-text">Do not decide that an agent finished because its text contains a phrase such as “Research complete.” Use the Agent SDK termination state instead. A success subtype means the loop ended normally, while error_max_turns means the run stopped because it hit the turn limit.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">3. Human Escalation Needs Provenance</div><div class="exam1-card-text">When sources conflict, the human reviewer needs a short structured handoff, not raw agent transcripts. Include each conflicting value, its source and date, what checks were already performed, and a suggested next step. The main idea is to make the conflict easy to verify quickly.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">4. Parallelize Independent Questions</div><div class="exam1-card-text">If one request contains independent research questions, split them into separate subtasks. Give each subagent the shared background it needs and launch the Agent tool calls in the same coordinator response. This improves depth and reduces latency compared with one agent doing everything.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">5. Existing MCP for Standard Services, Custom MCP for Proprietary APIs</div><div class="exam1-card-text">Use an existing MCP server when the integration is common and already supported, such as Jira. Build a custom MCP server when the system exposes a proprietary API with no suitable public server. The exam is testing whether you choose reuse versus custom integration correctly.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">6. Use Path-Scoped Rules for File-Specific Conventions</div><div class="exam1-card-text">If a rule should apply only to certain file types, place it in .claude/rules/ and use paths globs in the frontmatter. Keep one shared rule file instead of copying the same conventions into many folders. Use claude --debug to confirm the YAML frontmatter is parsed correctly.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">7. Broken Frontmatter Can Make a Rule Global</div><div class="exam1-card-text">A .claude/rules/ file is only path-scoped when its paths frontmatter is valid. If the YAML is broken, the rule may load in every session. Check claude --debug for parsing errors, then verify the behavior in a fresh session before and after touching a matching file.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">8. Unstated Requirements Require an Interview</div><div class="exam1-card-text">If missing edge cases come from requirements nobody stated, code exploration will not solve the problem. Ask the team targeted questions and write the decisions into a self-contained spec such as SPEC.md. After the design discussion, start a fresh implementation session so the coding context stays clean.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">9. Errors Must Explain Cause and Retryability</div><div class="exam1-card-text">isError: true alone is not enough for good recovery. The error should clearly say what failed and whether retrying can succeed, so Claude can treat a timeout differently from a protected-branch rejection. Do not rely on a local hook for policies that frequently change on the remote system.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">10. Give Interdependent Fixes Together</div><div class="exam1-card-text">If several fixes depend on the same signature or architecture change, describe them together in one detailed message. Claude can then plan the shared change first and implement the dependent fixes against the new design. Sending them one by one can create unnecessary rework.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">11. Missing Context Is Solved by Referencing the Existing File</div><div class="exam1-card-text">If Claude keeps generating duplicate tests, the problem is usually that it cannot see the current coverage. Reference the existing test file directly with @path so its full content is in context. Plan mode does not fix missing context; it only adds a review step.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">12. Use Tests as the Source of Truth for Repeated Edge-Case Breakage</div><div class="exam1-card-text">When each code revision fixes one edge case but breaks another, stop relying on prose alone. Write tests for all known edge cases first, then use the failing output to guide the implementation. The stable test suite becomes the exact definition of correct behavior.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">13. Personal Skills Need a Different Name</div><div class="exam1-card-text">A personal skill can live under ~/.claude/skills/, but a personal skill with the same name as a project skill takes precedence. If you want to keep the team’s /review and also have your own stricter version, give yours a different command name such as /review-deep. The key detail is name precedence.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">14. Batch Requests Cannot Depend on Mid-Request Client Tool Calls</div><div class="exam1-card-text">If a batch request needs data from a client-executed tool during the run, redesign the workflow before using Message Batches. Perform the lookup first and include the result in the batch input. This removes the interactive dependency and keeps the request eligible for batch processing.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">15. JSON Schema Checks Structure, Not Meaning</div><div class="exam1-card-text">A valid schema can still contain logically wrong values, such as impossible date order or swapped parties. Add semantic validation in code for cross-field rules, then retry with the exact validation errors. The exam distinction is structural correctness versus semantic correctness.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">16. Find tool_use Blocks by Type, Not Position</div><div class="exam1-card-text">A Claude response can contain both text and tool_use blocks, and their order is not guaranteed. Do not assume response.content[0] is the tool result. Search for the block whose type is tool_use and read the structured data from its input field.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">17. Keep Global Rules Global and File-Specific Rules Scoped</div><div class="exam1-card-text">Rules that must apply to every review should stay in always-loaded project context, but they can be split into imported files to keep CLAUDE.md maintainable. Rules that only matter for certain files should move to .claude/rules/ with matching paths globs. The main decision is based on scope.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">18. Repository-Wide Review Criteria Belong at the Repository Root</div><div class="exam1-card-text">If a rule must apply to every pull request, do not place it in a subdirectory CLAUDE.md. Put it in the repository-root CLAUDE.md and commit it to version control. This ensures every review started in that repository receives the criteria.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">19. Separate Generation and Review Contexts</div><div class="exam1-card-text">An agent that audits its own work in the same resumed session can inherit confirmation bias from the migration process. Run the audit in a separate claude -p session and give it only the evidence it needs, such as the diff and project rules. Fresh context improves independent review.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">20. Test a New Prompt Before a Huge Batch</div><div class="exam1-card-text">A brand-new prompt should be tested synchronously on a representative sample before running it across thousands of files. This catches prompt-level problems before you pay for a large batch whose results may all be weak. custom_id resubmission is useful for scattered failures in an already-tested pipeline, not for validating an untested prompt.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">21. Resumed Sessions Can Contain Stale File Knowledge</div><div class="exam1-card-text">If files changed after a session was paused, do not trust the old analysis blindly. Either resume and explicitly make Claude re-read the changed files, or start a new session seeded with a structured summary of the earlier conclusions. The important idea is to refresh stale context before continuing.</div></div>
+</div>
+</div>
+</details>
+
+<details class="major exam1-section" id="exam2">
+<summary>Exam 2 Attempt 1 &middot; <span class="exam-score">%70</span> &middot; Practice date: October 24, 2026 at 03:18 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Failed with 42 out of 60 correct in 1 hour 38 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card"><div class="exam1-card-title">1. Capture Everything, Then Route by Confidence</div><div class="exam1-card-text">Do not suppress uncertain review findings at generation time, because real bugs may disappear with them. Report every potential issue with a confidence value, then send low-confidence findings to a separate verification pass. The key distinction is coverage during discovery versus filtering during routing.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">2. Choose Grep Options from the Required Output</div><div class="exam1-card-text">Use Grep's <code>count</code> output mode when the task asks for a match count per file; the default <code>files_with_matches</code> mode returns paths without counts. Add <code>-i</code> when the same identifier appears in different letter cases. Glob searches file names and paths, not file contents.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">3. MCP Scope Precedence Replaces the Whole Entry</div><div class="exam1-card-text">When the same MCP server name exists in multiple scopes, Claude Code uses the entire entry from the highest-precedence scope. It does not merge individual fields from local and project definitions. Remove the stale local entry when the shared project definition should take effect.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">4. Interview Before Planning Unknown Requirements</div><div class="exam1-card-text">Plan mode can inspect code, but it cannot discover product decisions the team has never made. For an unfamiliar feature with open design questions, have Claude interview the developer about behavior, edge cases, and tradeoffs, then record the agreed design in a self-contained specification. Plan and implement only after those requirements are explicit.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">5. Use Stable Categories for Feedback Analytics</div><div class="exam1-card-text">To learn which code patterns produce dismissed findings, require a <code>detected_pattern</code> field in every result. Constrain it to a stable enum so results can be grouped reliably, while keeping an <code>other</code> value plus a detail field for new cases. Free text alone creates inconsistent labels that are hard to aggregate.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">6. Fall Back to Read and Write When Edit Cannot Be Unique</div><div class="exam1-card-text">Edit requires its <code>old_string</code> to identify one occurrence unless <code>replace_all</code> is intended. If every surrounding line is identical and only one block must change, load the full file with Read and overwrite it with the corrected full content using Write. Inventing a unique anchor cannot work when none exists.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">7. Let the Model Drive Adaptive Tool Loops</div><div class="exam1-card-text">Use <code>tool_choice: auto</code> so Claude can decide after each result whether to call another tool or answer. Continue while <code>stop_reason</code> is <code>tool_use</code> and finish only at <code>end_turn</code>. A fixed routing table fails when the next useful action depends on evidence discovered during the run.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">8. Put Long Source Material Before the Instructions</div><div class="exam1-card-text">For a long prompt that still fits the context window, place the source text first and the review instructions at the end. Models attend more reliably to the end of a long input, so this ordering keeps the task requirements prominent. Splitting the source or compacting history does not fix an instruction-position problem.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">9. Trace Wrapper Usage Through Exported Symbols</div><div class="exam1-card-text">When unknown wrappers re-export functions under their original names, searching only known import paths misses callers. Read the source module to collect every exported function name, then Grep the repository for each name. The stable search target is the public symbol, not the route through which consumers import it.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">10. Stop Context Bloat at the Tool Boundary</div><div class="exam1-card-text">If tool results contain dozens of unused fields, change the tool to return only the fields the task needs. For verbose investigations, delegate the work to a subagent and return a concise summary to the main session. Prompt caching and deferred tool discovery do not reduce the context consumed by large result payloads.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">11. Few-Shot Examples Must Demonstrate the Rationale</div><div class="exam1-card-text">If every finding needs a justification, include that justification in the examples rather than adding only a prose instruction. Show a short one- or two-sentence rationale that cites the relevant code evidence. Examples teach the exact output pattern, while confidence scores answer a different question.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">12. Delegation Prompts Must Stand Alone</div><div class="exam1-card-text">A new subagent does not inherit the coordinator's conversation or tool results. Put the required file paths, prior decisions, constraints, and task boundaries directly in its prompt. Use numbered steps only when order or completeness truly matters; otherwise state the goal and necessary context clearly.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">13. Revise a Bad Plan Before Approving It</div><div class="exam1-card-text">If a proposed plan violates a constraint, keep the session in plan mode and explain the problem so Claude can revise the approach. Approving first and correcting individual edits later preserves a flawed design and risks inconsistent partial work. The approval checkpoint exists to fix the approach before source files change.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">14. Route Dynamically with Clear Agent Descriptions</div><div class="exam1-card-text">Give each subagent an <code>AgentDefinition</code> description that clearly states the request types it handles, then let Claude select only the agents needed. Keep quick, targeted, context-sensitive work in the main conversation and delegate self-contained tasks with verbose output. Running every subagent for every request wastes tokens even when they execute in parallel.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">15. Pass Oversized Input by File Reference</div><div class="exam1-card-text">Piped input to <code>claude -p</code> has a size limit, and changing the output format does not change that input limit. Write an oversized diff to a workspace file and reference its path in the review prompt so Claude can read the whole change set. Splitting it across separate reviews loses cross-file relationships.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">16. MCP Resources Are for Data; Tools Are for Actions</div><div class="exam1-card-text">Expose read-only reference material such as policy documents and reason-code catalogs as MCP resources so the agent can discover what data exists. Use a tool for operations that change state, such as updating a shipping address. Frequently changing reference data should not be copied into a static system prompt.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">17. Parallel Tool Calls Need Concurrent Harness Execution</div><div class="exam1-card-text">The model can request several independent Task calls in one response, but the client harness decides whether they run concurrently or sequentially. Execute the whole batch concurrently, wait for all results, and return all <code>tool_result</code> blocks together in one user message. Prompting for parallelism cannot repair a harness that executes the batch serially.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">18. Isolate Verbose Discovery in a Subagent</div><div class="exam1-card-text">For a large call-site trace, delegate discovery with an explicit goal and have the subagent return a compact list of exact locations. Its intermediate reads and search output stay out of the main context, leaving room for design and replacement work. <code>/compact</code> is lossy and may discard precise paths after the context is already polluted.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">19. Fixed Auditable Workflows Need Prompt Chaining</div><div class="exam1-card-text">When four steps must always run in order and auditors must inspect each output, implement four sequential calls with a programmatic validation gate between them. An autonomous loop can choose its own sequence, and a PostToolUse hook does not create distinct pipeline stages. Use deterministic orchestration for fixed, inspectable processes.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">20. A Forked Skill Does Not See Conversation History</div><div class="exam1-card-text">A skill with <code>context: fork</code> starts a fresh subagent whose prompt is the skill content, not the current conversation. If the task depends on debugging evidence already discussed, run the skill inline or explicitly pass that evidence into the fork. Compacting the main session does not make its history available to the fork.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">21. Use Explore for Read-Only Discovery</div><div class="exam1-card-text">Delegate large, read-only code searches to the Explore subagent so verbose discovery stays isolated and only a summary returns. Keep design and implementation in the main conversation because those phases share important working context and require write tools. The built-in Explore agent is one-shot and cannot be resumed later.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">22. Search Broadly, Then Read for Meaning</div><div class="exam1-card-text">When an identifier may be set anywhere in a repository, Grep for it across the whole codebase before narrowing the scope. Then Read the matching files and follow imports to understand the conditions around each assignment. Matching lines alone show where the text occurs, but surrounding code explains why it is set.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">23. Split Tools When Each Intent Needs Different Inputs</div><div class="exam1-card-text">A single tool with a hidden <code>task</code> selector and optional inputs invites both misrouting and missing arguments. Split it into separate tools such as <code>scaffold_boilerplate</code>, <code>explain_module</code>, and <code>trace_symbol</code>, each with its own required schema. Tool names make the intent visible, and schemas enforce the inputs for that intent.</div></div>
+<div class="exam1-card"><div class="exam1-card-title">24. Calibrate Confidence Before Using It for Review Routing</div><div class="exam1-card-text">A model's raw confidence score is not automatically a reliable probability of error. Compare scores with past resolutions labeled correct or incorrect, then choose thresholds where actual errors concentrate. Random sampling measures overall quality, but calibrated thresholds direct limited review capacity toward the riskiest drafts.</div></div>
+</div>
+</div>
+</details>
+
+<details class="major exam1-section" id="exam3">
+<summary>Exam 3 Attempt 1 &middot; <span class="exam-score">%85</span> &middot; Practice date: December 16, 2026 at 03:46 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 51 out of 60 correct in 1 hour 23 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Use Workflows for Fixed Paths, Agents for Ambiguous Work</div>
+<div class="exam1-card-text">When the required tool sequence is known in advance, use a predefined workflow. For example, order status always calls <code>get_customer</code> followed by <code>lookup_order</code>. Keep the model-driven agent loop for returns and disputes, where the next step depends on intermediate results.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Fork When a Subagent Truly Needs the Full Conversation</div>
+<div class="exam1-card-text">If a delegated task must see the complete conversation so far, spawn the subagent as a fork. A standard subagent starts with isolated context. Passing the parent's session ID or compacting the parent session leaves that isolation in place.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Use a Staging Backend When Replaying Writes</div>
+<div class="exam1-card-text">A session fork copies conversation history. Any refund already issued in production remains in effect. Use staging or another safe backend when replaying flows that contain writes.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Put Input Rules and Empty-Result Meaning in the Tool Description</div>
+<div class="exam1-card-text">Document the expected input format with a concrete example such as <code>ORD-48213</code>. State that an empty lookup means no order matched. Reserve error flags and automatic retries for appropriate failure cases.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Preserve Provenance During Compaction</div>
+<div class="exam1-card-text">When similar entities are discussed, keep each fact linked to its source entity and originating tool result. A refund amount without the order ID can lead the agent to refund the wrong order. Preserve the amount, order ID, and originating <code>lookup_order</code> result together.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. PreToolUse Deny Has Priority Over Allow</div>
+<div class="exam1-card-text">When multiple <code>PreToolUse</code> hooks return conflicting decisions, <strong>deny wins</strong>. Keep refund caps and other mandatory checks synchronous so they can block a tool call before it executes.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Avoid Over-Prompting Tool Usage</div>
+<div class="exam1-card-text">Strong wording like “CRITICAL”, “MUST”, or “before every response” can make Claude overuse a tool. Describe when the tool is useful with a prompt such as “Use Grep when a question is about code in this repository.”</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Use Examples to Verify a General Rule</div>
+<div class="exam1-card-text">Few-shot examples can lead the model to hardcode the cases it sees. Tell Claude to create a general solution that works for all valid inputs and use the examples to verify the result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Remove paths When a Rule Must Load at Session Start</div>
+<div class="exam1-card-text">A rule with a <code>paths</code> field loads when Claude accesses a matching file. Remove the field so the conventions are available from the first message of every session.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. A Correct Glob Is Still On-Demand</div>
+<div class="exam1-card-text">A valid glob such as <code>terraform/**/*.tf</code> scopes the rule to matching files. Project rule globs resolve from the directory containing <code>.claude</code>. Remove <code>paths</code> if the Terraform conventions must load at session start.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Isolate Verbose Discovery in the Explore Subagent</div>
+<div class="exam1-card-text">Delegate large, read-only Grep and Read investigations to Explore and bring a concise summary back into the main conversation. This leaves room for design work. Plan mode still collects search output in the main context.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. A Successful Empty Result Is a Finding</div>
+<div class="exam1-card-text">When a search succeeds with zero matches, record that result for the query and corpus searched. Broaden the search if needed or report the coverage gap. Use backoff for transient access failures such as timeouts.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Keep the Coordinator as the Relay in Multi-Agent Systems</div>
+<div class="exam1-card-text">In a hub-and-spoke design, pass each subagent's findings through the coordinator before synthesis. The coordinator can see which evidence was forwarded and handle partial results, timeouts, and missing evidence consistently.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">14. When Edit Cannot Match Uniquely, Read Then Write</div>
+<div class="exam1-card-text">A non-unique Edit match is deterministic. When only one repeated block should change, Read the whole file, update the intended block, then Write the complete file. <code>replace_all</code> changes every matching block.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">15. Non-Fork Subagents Need Relevant Context in Their Prompt</div>
+<div class="exam1-card-text">A standard subagent starts with an isolated context. Put the relevant findings, source list, constraints, and task details directly in its delegation prompt so it can pick up the work.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">16. Improve Tool Selection by Improving the Tool Description</div>
+<div class="exam1-card-text">If Claude chooses Grep over an MCP tool such as <code>query_findings</code>, document what the MCP tool returns, specify the parameter format, and show example queries. A clear description helps Claude decide when and how to call it.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">17. Force a Prerequisite Tool Only for the Turn That Needs It</div>
+<div class="exam1-card-text">Force <code>extract_metadata</code> with <code>tool_choice</code> on the first request to guarantee extraction. Switch follow-up requests back to <code>auto</code> so Claude can select enrichment tools after receiving the extraction result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">18. Validate Business Rules in Code</div>
+<div class="exam1-card-text">A schema can enforce field presence, types, and enums. Check totals against line items and verify customer and vendor fields with business rules in code. Retry with the specific validation error and the original source when it contains the information needed for correction.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">19. Keep Semantic Checks Even with Strict Tool Use</div>
+<div class="exam1-card-text">Strict tool use enforces the declared types and required fields. Two valid dates can still be placed in the wrong fields. Keep application checks such as <code>invoice_date &lt;= due_date</code> to flag invalid date order.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">20. Recover Batch Failures by custom_id and Fix the Bad Input</div>
+<div class="exam1-card-text">Match each result to its request using <code>custom_id</code>, since batch results can arrive out of order. If oversized documents cause <code>invalid_request_error</code>, split the failed documents into smaller chunks and submit only those chunks in a new batch.</div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="major exam1-section" id="exam1-attempt2">
+<summary>Exam 1 Attempt 2 &middot; <span class="exam-score">%90</span> &middot; Practice date: December 20, 2026 at 04:01 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 54 out of 60 correct in 1 hour 22 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Scope Terraform Conventions with a Path Rule</div>
+<div class="exam1-card-text">Put the conventions in a Markdown file under <code>.claude/rules/</code> with <code>paths: [&quot;terraform/**/*&quot;]</code> in its YAML frontmatter. The rule loads when Claude works with a matching file. Subfolders organize rule files, and the existing <code>PreToolUse</code> hook enforces the <code>terraform apply</code> block.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Fork the Audit and Apply Style Guidance Inline</div>
+<div class="exam1-card-text">Set <code>context: fork</code> on <code>/license-audit</code> and ask it to return a short verdict. Its dependency scans stay in the subagent. Keep <code>/api-style</code> inline so the conventions are available where Claude edits the current file. Use <code>allowed-tools</code> to pre-approve tool use during the skill invocation.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Move Occasional Procedures into Skills</div>
+<div class="exam1-card-text">Keep coding rules in <code>CLAUDE.md</code> and move the 70-line dependency upgrade procedure into <code>.claude/skills/</code>. The selected <code>@path</code> import would still load the entire procedure with <code>CLAUDE.md</code>. A skill brings in the full procedure when invoked.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Read the Extraction from the Tool Input</div>
+<div class="exam1-card-text">Find the <code>tool_use</code> block for the extraction tool and read its <code>input</code> object directly. A text block can appear first. With <code>tool_choice: auto</code>, handle the case where the response contains no call to the extraction tool.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Pass Compact Evidence to Reconciliation</div>
+<div class="exam1-card-text">Define the first-pass output around extracted values, short evidence quotes, and page references. Keep each value paired with its evidence so reconciliation can verify it under a tight context budget. Full source passages and lengthy reasoning crowd out the fields the next stage needs.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. Supply the Missing Vendor Registry Record</div>
+<div class="exam1-card-text">A date-format error is retryable because the invoice contains the date. The tax ID exists only in the vendor registry, so supply the matching record or retrieve it with a lookup tool before extracting again. Few-shot examples help recognize layouts when the value is present in the source.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Return Client Tool Results in the Next User Message</div>
+<div class="exam1-card-text">After <code>fetch_file</code> runs, append a <code>user</code> message immediately after the assistant's tool call. Put the file contents in a <code>tool_result</code> block and set its <code>tool_use_id</code> to the original <code>tool_use</code> block's ID. Resend the conversation history with the appended result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Run CI Reviews in Print Mode</div>
+<div class="exam1-card-text">Use <code>claude -p &quot;Review this change&quot;</code> so the runner gets the response and the process exits. Use <code>--output-format json</code> with print mode if the pipeline needs to parse the result. Permission flags govern tool approvals during the run.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Normalize MCP Results in PostToolUse</div>
+<div class="exam1-card-text">Match a <code>PostToolUse</code> hook to the CI MCP tools and replace their outputs with one format before Claude sees them. Convert timestamps to a single representation and map each server's status codes to explicit build states. The mapping runs in code on every matched result.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. Describe When Corpus Search Adds Value</div>
+<div class="exam1-card-text">Describe <code>search_corpus</code> as a way to find ranked passages with source citations and page numbers for research questions. That gives Claude a reason to select it when it needs evidence for a report. Grep remains useful for exact strings and identifiers in local files.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Close Evidence Gaps Before Writing the Report</div>
+<div class="exam1-card-text">Have the coordinator compare the draft synthesis with the research plan, delegate targeted searches for thin sections, and run synthesis again with the added evidence. For the grid-storage report, the next search should focus on hydrogen. Keeping the loop with the coordinator makes the extra rounds visible and lets it cap them.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. Choose the Next Subagent from Intermediate Results</div>
+<div class="exam1-card-text">Give the coordinator the research goal and let it choose the next delegation after reading each result. A web-only request can finish after search, while document analysis can uncover a gap that justifies another search. The selected keyword classifier commits to a route before that evidence exists.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Grep for Citation Identifiers, Then Read the Matches</div>
+<div class="exam1-card-text">Search <code>src/</code> with Grep for terms such as <code>citation</code> and <code>page_number</code>, then read the relevant definitions and call sites to trace the handoff. The selected Glob tool matches filenames and paths. Grep searches the file contents where those identifiers appear.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">14. Pass Findings Through the Coordinator</div>
+<div class="exam1-card-text">Have the analysis subagent return its findings to the coordinator, which includes the relevant findings and citations in the synthesis prompt. A standard subagent starts with fresh conversation context. The coordinator can verify which evidence was forwarded and spot missing material before synthesis.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">15. Create New Subtasks as the Topic Develops</div>
+<div class="exam1-card-text">Start with the subtopics the coordinator can identify and use each round of findings to add targeted assignments. When a source reveals an unexpected dependency or research area, create a new subtask for it. The discoveries determine how the original task is decomposed further.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">16. Assign Distinct Subtopics Before Parallel Research</div>
+<div class="exam1-card-text">Give the web search and document analysis subagents explicit, non-overlapping scopes. This preserves parallel execution and avoids paying for duplicate investigation. Serial execution would still require the coordinator to pass prior findings or specify scope because each standard subagent starts with its own context.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">17. Put Citation Rules in the Subagent's Own Prompt</div>
+<div class="exam1-card-text">Define the citation format in the document analysis subagent's <code>AgentDefinition</code> prompt so it applies on every call. Put the document paths and other task-specific details in the delegation prompt. The <code>model: inherit</code> setting selects the parent's model.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">18. Persist Findings and Task Status Across Compaction</div>
+<div class="exam1-card-text">As each subagent finishes, record its task status, exact figures, and source references in a scratchpad file. Have the coordinator re-read it after compaction before assigning more work or quoting a figure. The file preserves details independently of the compacted conversation.</div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="major exam1-section" id="exam2-attempt2">
+<summary>Exam 2 Attempt 2 &middot; <span class="exam-score">%83</span> &middot; Practice date: December 22, 2026 at 11:36 AM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 50 out of 60 correct in 1 hour 37 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Use a Recursive Glob for Tests Across Directories</div>
+<div class="exam1-card-text">Set <code>paths: [&quot;**/*.test.tsx&quot;]</code> in <code>.claude/rules/testing.md</code> so the rule also applies to files such as <code>src/components/Button.test.tsx</code>. A bare <code>*.test.tsx</code> covers root-level matches. The recursive glob keeps testing conventions scoped to test files wherever they live.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Reference the Existing Spec Before Generating Tests</div>
+<div class="exam1-card-text">Reference the payment module's existing spec with <code>@path</code> and ask Claude to add only uncovered cases. The spec contents show which behaviors already have assertions. A directory reference provides file names, while the specific file reference supplies the coverage Claude needs to compare.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Resume a Migration from a Durable Manifest</div>
+<div class="exam1-card-text">Record each module's status in a shared manifest as subagents finish their assignments. On restart, have the coordinator read the manifest and dispatch the unfinished modules. A per-module record gives the coordinator a concrete checkpoint for recovery after a crash.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Explain the Verdict in Each Review Example</div>
+<div class="exam1-card-text">Add a short rationale to each <code>report</code> or <code>skip</code> example. Explain why swallowing an exception hides a failure and why recording and rethrowing it may be acceptable. The rationale gives the reviewer a decision rule it can apply to unfamiliar handlers.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Send Interacting Findings Together</div>
+<div class="exam1-card-text">Give Claude all three findings in the shared retry helper in one message so it can design a consistent fix. Each change can affect the others, so fixing them one at a time can undo earlier work. Handle the unrelated single-line findings independently.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. Pause Review Categories That Produce Too Much Noise</div>
+<div class="exam1-card-text">Remove the low-precision documentation and naming categories from the review prompt while keeping the reliable correctness and security checks. Revise the noisy categories' criteria and try them on a labeled sample before restoring them. This keeps useful findings visible while improving the rules that caused the noise.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Give Reviewers Explicit Report and Skip Criteria</div>
+<div class="exam1-card-text">Replace the 90% confidence instruction with concrete categories. Ask the reviewer to report logic defects, security issues, and broken edge cases, and to skip naming, import order, and accepted local patterns. A score threshold leaves the reviewer guessing which kinds of findings the team considers actionable.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Normalize Ticket References to a Canonical Format</div>
+<div class="exam1-card-text">Specify the tracker format, such as <code>PROJ-482</code>, and give rules for converting variants in the pull request text. For example, normalize <code>proj 482</code> to <code>PROJ-482</code> and resolve <code>#482</code> when the project key is known. Preserve the project key so the link builder can identify the issue.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Calibrate Confidence Before Routing Findings</div>
+<div class="exam1-card-text">Compare the model's confidence scores with a set of findings developers have labeled true or false. Use the observed error rates to choose which findings get a second look. Requiring a numeric field in the schema ensures that a score is present. Its reliability comes from the comparison with labeled outcomes.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. Approve the Plan to Start Implementation</div>
+<div class="exam1-card-text">Once the developer agrees with the shared fixture design, approve the plan and let Claude implement it. Continuing in the same session with an approval option that preserves context lets Claude reuse what it learned about the module dependencies during planning.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Pre-Approve Write for the Skill Invocation</div>
+<div class="exam1-card-text">Add <code>allowed-tools: Write</code> to the scaffolding skill's <code>SKILL.md</code> frontmatter. This scopes the approval to the turn that invokes the skill. Tools outside the list continue through the normal permission flow.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. Enable AskUserQuestion for Requirements Interviews</div>
+<div class="exam1-card-text">Add <code>AskUserQuestion</code> to the Agent SDK agent's explicit tool list and handle the questions through the application's <code>canUseTool</code> callback. This lets the agent ask the engineer about the legacy service's caching requirements before implementation.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Allow the Coordinator to Invoke Subagents</div>
+<div class="exam1-card-text">Add <code>Agent</code>, called <code>Task</code> in older SDK versions, to the coordinator's <code>allowedTools</code> list for the unattended run. The coordinator calls the delegation tool. Each subagent's own tool list controls what it can do once started.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">14. Check the Migration Target Inside PreToolUse</div>
+<div class="exam1-card-text">Match the migration tool by name and inspect <code>tool_input.target</code> inside the synchronous hook. Deny production calls with a reason that directs the agent to hand the migration off to a DBA. Let staging and development calls proceed through the normal permission flow.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">15. Replace Verbose Bash Output with updatedToolOutput</div>
+<div class="exam1-card-text">Return the test summary through <code>hookSpecificOutput.updatedToolOutput</code> in the <code>PostToolUse</code> hook, using the Bash tool's output shape. <code>additionalContext</code> and a block reason add information alongside the original result. Output replacement is what reduces the text sent to the model.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">16. Explore Shared Packages Once Before Delegating</div>
+<div class="exam1-card-text">Have the coordinator inspect the shared core packages and include the resulting summary in every module's delegation prompt. Then run the module explorations in parallel with distinct scopes. This gives each subagent the shared background before any of them repeats the discovery work.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">17. Give Session Forks Separate Working Directories</div>
+<div class="exam1-card-text">Run each billing-dispute strategy in its own working directory. A fork copies conversation history into a new session, while files remain shared if both branches use the same directory. Separate directories keep one branch's notes from appearing in the other branch's exploration.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">18. Return Business-Rule Rejections as MCP Tool Errors</div>
+<div class="exam1-card-text">Catch the refund rejection in the tool handler and return an MCP tool result with <code>isError: true</code> and the violated rule. For example, state that the requested refund exceeds the order total. Use JSON-RPC protocol errors for invalid requests or unknown tools so business-rule failures reach the agent in the tool result it reads.</div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="major exam1-section" id="exam4">
+<summary>Exam 4 Attempt 1 &middot; <span class="exam-score">%91</span> &middot; Practice date: December 23, 2026 at 12:44 PM</summary>
+<div class="major-body">
+<div class="exam1-intro">
+Passed with 55 out of 60 correct in 1 hour 17 minutes. The passing score was 72%.
+</div>
+<div class="exam1-grid">
+<div class="exam1-card">
+<div class="exam1-card-title">1. Retry With the Specific Validation Error</div>
+<div class="exam1-card-text">Send the original pull request description and the exact validation error on retry. A wrong date format or a value placed in the wrong field can often be fixed within one or two retries. Schema validation checks structure. If the source omits a value, further retries can produce an invented value that still passes validation.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">2. Commit Directory-Specific Conventions in a Local CLAUDE.md</div>
+<div class="exam1-card-text">Put the team's mobile conventions in <code>packages/mobile/CLAUDE.md</code> and commit the file. Claude loads the conventions when it works with files in that directory. A skill can package an optional workflow, while these conventions are required whenever teammates work on mobile files.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">3. Move Scattered Test Conventions Into Path-Scoped Rules</div>
+<div class="exam1-card-text">Keep universal standards in the project <code>CLAUDE.md</code> and move test-only conventions into a <code>.claude/rules/</code> file whose YAML frontmatter sets <code>paths</code> to a glob matching tests across the repository. Imports organize the source files and still expand into project context. Unscoped rules also load at launch.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">4. Replace Keyword Triggers With the Actual Tool Condition</div>
+<div class="exam1-card-text">Replace the instruction to call <code>run_tests</code> whenever testing is mentioned with plain guidance to use it when tests need to run. A request to locate test files calls for a file search. Few-shot examples would still compete with the mandatory keyword rule, so correct the instruction that causes the misrouting.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">5. Give Investigation Agents a Goal and Quality Criteria</div>
+<div class="exam1-card-text">Describe what the legacy-system investigation must establish and what evidence the final report needs. Let the agent choose its tools and steps based on the repository it finds. Use a numbered sequence when the order of operations matters.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">6. Pass Prior Findings to Standard Subagents Explicitly</div>
+<div class="exam1-card-text">A non-fork subagent starts with project <code>CLAUDE.md</code>, its own system prompt, and the delegation prompt. Include earlier findings and relevant file paths in the delegation. The parent conversation and earlier tool results are outside the subagent's starting context.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">7. Apply Test Rules Across the Repository With One Glob</div>
+<div class="exam1-card-text">When tests live next to source files, use one <code>.claude/rules/</code> file with a <code>paths</code> glob for those test files. The rule loads when Claude works with a match, keeping test guidance out of unrelated work and avoiding copies in every test directory.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">8. Check Coverage When Decomposing a Task</div>
+<div class="exam1-card-text">For a catalog of all external integrations, assign owners for database and message-queue connections as well as REST clients, webhooks, and HTTP middleware. Each subagent can complete its assignment correctly while the catalog still has gaps. Broader Grep patterns leave those categories outside the assigned scope.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">9. Call Investigation Tools When Context Is Insufficient</div>
+<div class="exam1-card-text">Replace the requirement to call a tool before every reply with guidance to investigate when needed. A follow-up already answered by the conversation can be answered directly. A short question can still require a fresh lookup, so use the information available to decide.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">10. Route Subagent Handoffs Through the Coordinator</div>
+<div class="exam1-card-text">Have the explorer return its findings to the coordinator. The coordinator reviews them, handles errors, and passes the relevant findings in the generator's prompt. A shared scratchpad can hold intermediate work, but using it as the handoff would bypass those checks.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">11. Limit Each Subagent's Available Tools</div>
+<div class="exam1-card-text">Set the <code>tools</code> field in each <code>AgentDefinition</code> to the tools the role needs. This controls which tools appear in that subagent's session. Session-level <code>allowedTools</code> pre-approves calls for the listed tools and serves a different purpose.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">12. Escalate Source-Usage Policy Gaps</div>
+<div class="exam1-card-text">If the source policy covers public sites and a licensed repository but says nothing about a login-protected third-party site, pause and ask an authorized human to decide. Flag the exact gap. The repository's license applies to that repository, and a refusal that cites a nonexistent rule misstates the policy.</div>
+</div>
+<div class="exam1-card">
+<div class="exam1-card-title">13. Describe What an MCP Tool Uniquely Returns</div>
+<div class="exam1-card-text">State when to use each MCP tool, what it returns, and which indexed research data it can access. Explain what the curated index provides beyond local file reads and searches. This gives the agent a concrete reason to choose the indexed tool for research and use Read or Grep for local files.</div>
+</div>
+</div>
+</div>
+</details>
+
+</div>
+<script>
+  document.querySelectorAll('.exam-score').forEach(score => {
+    const percentage = Number(score.textContent.replace('%', '').trim());
+    score.closest('summary').classList.toggle('exam-passed', percentage >= 72);
+  });
+</script>
+</body>
+</html>
